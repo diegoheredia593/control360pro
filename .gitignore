@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+# Secretos: la llave del sitio y la de sincronizar (nunca al repo).
+.dev.vars
+.dev.vars.*
+!.dev.vars.ejemplo

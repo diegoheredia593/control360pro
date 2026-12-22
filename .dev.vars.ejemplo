@@ -1,0 +1,8 @@
+# Copia este archivo como .dev.vars (que no va al repo) y pon las llaves de la consola (ficha del cliente → Conexiones).
+# SIN PLATAFORMA_LLAVE el sitio está en vista previa (lee plataforma/ y no manda nada): así se diseña antes de conectar.
+# La llave del sitio: los alcances de las secciones encendidas (PLATAFORMA.md, «Alcances de la llave del sitio»).
+PLATAFORMA_LLAVE=pk_…
+# Solo en `astro dev` (sin service binding): la plataforma por su dirección pública.
+PLATAFORMA_URL=https://portal-pruebas.equatorial.dev
+# La llave de sincronizar (ficha → Sitio → Sincronizar): para npm run plataforma:sincronizar y plataforma:sdk.
+PLATAFORMA_LLAVE_SINCRONIZAR=pk_…

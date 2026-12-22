@@ -1,0 +1,34 @@
+---
+/** El contenido del pago o del pedido dentro del marco del sitio (ver lib/storePage.ts). */
+import type { ContenidoDelPago } from '@plataforma/sdk';
+import Base from '../layouts/Base.astro';
+import AvisoVistaPrevia from './AvisoVistaPrevia.astro';
+import NotFound from './NotFound.astro';
+
+interface Props {
+  content: ContenidoDelPago | null;
+  /** W1: vista previa (sin pago). */
+  vista?: boolean;
+}
+
+const { content, vista = false } = Astro.props;
+---
+
+<Base titulo={vista ? 'Pago' : (content?.titulo ?? 'No encontrado')} estilos={content?.estilos ?? []} sinIndice>
+  {
+    vista ? (
+      <section class="contenedor" style="max-width:640px">
+        <h1>Pago</h1>
+        <AvisoVistaPrevia />
+      </section>
+    ) : content ? (
+      <div class="contenedor pago">
+        {/* HTML de la plataforma y de nadie más: ya viene escapado. Nunca se le agrega texto del navegador. */}
+        <Fragment set:html={content.html} />
+      </div>
+    ) : (
+      <NotFound />
+    )
+  }
+  {content?.scripts.map((src) => <script is:inline slot="scripts" src={src} defer />)}
+</Base>

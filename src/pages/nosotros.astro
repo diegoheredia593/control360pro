@@ -1,0 +1,31 @@
+---
+/** Nosotros: textos editables (bloques de la página `nosotros` en plataforma/bloques.json → el portal del cliente). */
+import Foto from '../components/Foto.astro';
+import Base from '../layouts/Base.astro';
+import { foto, html, texto } from '../lib/contenido';
+import { api } from '../lib/datos';
+
+const b = await api().bloques(['nosotros']);
+const titulo = texto(b['nosotros.historia.titulo']?.valor) || 'Nosotros';
+const imagen = foto(b['nosotros.historia.imagen']?.valor);
+const historia = html(b['nosotros.historia.texto']?.valor);
+const valores = html(b['nosotros.valores.texto']?.valor);
+---
+
+<Base titulo={titulo}>
+  <section class="contenedor portada">
+    <div>
+      <h1>{titulo}</h1>
+      {historia && <div class="prosa" set:html={historia} />}
+    </div>
+    {imagen && <Foto foto={imagen} carga="eager" />}
+  </section>
+  {
+    valores && (
+      <section class="contenedor bloque angosto">
+        <h2>Lo que nos importa</h2>
+        <div class="prosa" set:html={valores} />
+      </section>
+    )
+  }
+</Base>

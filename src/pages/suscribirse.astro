@@ -1,0 +1,19 @@
+---
+/**
+ * Suscríbete: el formulario `suscripcion` (plataforma/formularios/suscripcion.json). Llega a la bandeja del portal del cliente.
+ * `?interes=` llena el campo «interes» (el producto, servicio, curso o propiedad desde el que se llegó).
+ */
+import PaginaFormulario from '../components/PaginaFormulario.astro';
+import { procesarFormulario } from '../lib/formularios';
+
+const interes = (Astro.url.searchParams.get('interes') ?? '').slice(0, 200);
+const estado = await procesarFormulario(Astro, 'suscripcion', { interes });
+---
+
+<PaginaFormulario
+  titulo="Suscríbete"
+  intro="Recibe nuestras novedades en tu correo. Puedes darte de baja cuando quieras."
+  estado={estado}
+  boton="Suscribirme"
+  gracias="Gracias. Ya estás en la lista."
+/>

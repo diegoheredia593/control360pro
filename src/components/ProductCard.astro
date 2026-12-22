@@ -1,0 +1,36 @@
+---
+/** Un producto en una lista (catálogo, inicio). Los montos llegan en centavos y ya incluyen el IVA. */
+import { formatearPrecio, type ProductoResumen } from '@plataforma/sdk';
+
+interface Props {
+  producto: ProductoResumen;
+}
+
+const { producto: p } = Astro.props;
+const desde = p.precioConDescuento.desde !== p.precio.hasta;
+const tachado = p.descuento || p.precioAnterior ? (p.precioAnterior ?? p.precio.desde) : null;
+---
+
+<a class="tarjeta" href={`/tienda/${p.slug}`}>
+  <div class="foto">
+    {
+      p.foto && (
+        <img
+          src={p.foto.src}
+          srcset={p.foto.variantes.length ? p.foto.variantes.map((v) => `${v.src} ${v.width}w`).join(', ') : undefined}
+          sizes="(max-width: 767px) 50vw, 25vw"
+          alt={p.foto.alt}
+          width={p.foto.width ?? undefined}
+          height={p.foto.height ?? undefined}
+          loading="lazy"
+        />
+      )
+    }
+    {p.agotado ? <span class="etiqueta">Agotado</span> : p.descuento && <span class="etiqueta">{p.descuento.etiqueta}</span>}
+  </div>
+  <h3>{p.nombre}</h3>
+  <p class="precio">
+    {desde ? 'Desde ' : ''}{formatearPrecio(p.precioConDescuento.desde)}
+    {tachado !== null && <s>{formatearPrecio(tachado)}</s>}
+  </p>
+</a>

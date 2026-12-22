@@ -1,0 +1,53 @@
+[
+  {
+    "idOrigen": "equipo-1",
+    "slug": null,
+    "estado": "visible",
+    "orden": 0,
+    "datos": {
+      "nombre": "Persona de ejemplo 1",
+      "cargo": "Dirección",
+      "foto": {
+        "src": "/fotos/equipo/persona-1.png",
+        "alt": "Foto de ejemplo: persona 1",
+        "width": 600,
+        "height": 600
+      },
+      "bio": "Biografía de ejemplo: dos líneas sobre su experiencia."
+    }
+  },
+  {
+    "idOrigen": "equipo-2",
+    "slug": null,
+    "estado": "visible",
+    "orden": 1,
+    "datos": {
+      "nombre": "Persona de ejemplo 2",
+      "cargo": "Atención al cliente",
+      "foto": {
+        "src": "/fotos/equipo/persona-2.png",
+        "alt": "Foto de ejemplo: persona 2",
+        "width": 600,
+        "height": 600
+      },
+      "bio": "Biografía de ejemplo: dos líneas sobre su experiencia."
+    }
+  },
+  {
+    "idOrigen": "equipo-3",
+    "slug": null,
+    "estado": "visible",
+    "orden": 2,
+    "datos": {
+      "nombre": "Persona de ejemplo 3",
+      "cargo": "Operaciones",
+      "foto": {
+        "src": "/fotos/equipo/persona-3.png",
+        "alt": "Foto de ejemplo: persona 3",
+        "width": 600,
+        "height": 600
+      },
+      "bio": "Biografía de ejemplo: dos líneas sobre su experiencia."
+    }
+  }
+]

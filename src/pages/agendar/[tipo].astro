@@ -1,0 +1,237 @@
+---
+/**
+ * W1 — elegir día y hora de un tipo de cita y reservar (SDK: `horariosLibres` y `reservarCita`), sin JavaScript:
+ * los días son enlaces, las horas son opciones del formulario. La reserva sale del SERVIDOR del sitio con la IP del
+ * visitante (límite de la plataforma: 5 cada 15 minutos). Los correos de confirmación los manda la plataforma.
+ *
+ * X1: si el tipo deja elegir con quién (`eligeConQuien`), las personas son enlaces (`?persona=`) más «Cualquiera», y
+ * las horas son las de la persona elegida. A domicilio (`pideDireccion`) pide la dirección y una referencia.
+ */
+import { ErrorApiPlataforma, type CitaReservada } from '@plataforma/sdk';
+import AvisoVistaPrevia from '../../components/AvisoVistaPrevia.astro';
+import NotFound from '../../components/NotFound.astro';
+import Base from '../../layouts/Base.astro';
+import { api, esVistaPrevia } from '../../lib/datos';
+
+const slug = Astro.params.tipo ?? '';
+const sdk = api();
+const { tipos } = /^[a-z0-9-]{1,80}$/.test(slug) ? await sdk.tiposDeCita() : { tipos: [] };
+const tipo = tipos.find((t) => t.slug === slug) ?? null;
+
+let reservada: CitaReservada | null = null;
+let vistaPrevia = false;
+const errores: Record<string, string> = {};
+const valores = { inicio: '', nombre: '', correo: '', telefono: '', notas: '', direccion: '', referencia: '' };
+const persona = (Astro.url.searchParams.get('persona') ?? '').slice(0, 40);
+const elegida = tipo?.eligeConQuien ? (tipo.personas.find((p) => p.id === persona) ?? null) : null;
+
+if (tipo && Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  for (const k of Object.keys(valores) as (keyof typeof valores)[])
+    valores[k] = String(form.get(k) ?? '')
+      .trim()
+      .slice(0, k === 'notas' ? 500 : k === 'direccion' || k === 'referencia' ? 200 : 160);
+  if (!valores.inicio) errores['inicio'] = 'Elige una hora.';
+  if (!valores.nombre) errores['nombre'] = 'Escribe tu nombre.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valores.correo)) errores['correo'] = 'Revisa el correo.';
+  if (tipo.pideDireccion && !valores.direccion) errores['direccion'] = 'Escribe la dirección de la visita.';
+  if (String(form.get('sitio_web') ?? '')) errores[''] = 'No pudimos agendar la cita.';
+  if (!Object.keys(errores).length)
+    try {
+      reservada = await sdk.reservarCita(
+        {
+          tipo: tipo.slug,
+          inicio: valores.inicio,
+          nombre: valores.nombre,
+          correo: valores.correo,
+          telefono: valores.telefono || undefined,
+          notas: valores.notas || undefined,
+          persona: elegida?.id,
+          direccion: tipo.pideDireccion ? valores.direccion : undefined,
+          referencia: tipo.pideDireccion ? valores.referencia || undefined : undefined,
+        },
+        {
+          ip: Astro.request.headers.get('cf-connecting-ip') ?? undefined,
+          ua: Astro.request.headers.get('user-agent') ?? undefined,
+        },
+      );
+    } catch (error) {
+      if (esVistaPrevia(error)) vistaPrevia = true;
+      else if (!(error instanceof ErrorApiPlataforma)) throw error;
+      else if (error.status === 409) errores['inicio'] = 'Ese horario ya no está disponible. Elige otro.';
+      else if (error.status === 429) errores[''] = 'Hiciste varias reservas seguidas. Espera unos minutos.';
+      else if (error.status === 422) for (const e of error.errores) errores[e.campo || ''] = e.mensaje;
+      else errores[''] = 'No pudimos agendar la cita. Inténtalo de nuevo.';
+    }
+  if (Object.keys(errores).length) Astro.response.status = 422;
+}
+
+const desde = Astro.url.searchParams.get('desde') ?? undefined;
+const horarios =
+  tipo && !reservada
+    ? await sdk.horariosLibres(tipo.slug, { ...(desde ? { desde } : {}), ...(elegida ? { persona: elegida.id } : {}) })
+    : null;
+const conPersona = elegida ? `&persona=${encodeURIComponent(elegida.id)}` : '';
+const diaElegido = Astro.url.searchParams.get('dia') ?? horarios?.dias.find((d) => d.horarios.length)?.fecha ?? '';
+const dia = horarios?.dias.find((d) => d.fecha === diaElegido) ?? null;
+const nombreDia = (fecha: string) =>
+  new Intl.DateTimeFormat('es-EC', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(
+    new Date(`${fecha}T12:00:00Z`),
+  );
+const cuando = (iso: string, zona: string) =>
+  new Intl.DateTimeFormat('es-EC', {
+    timeZone: zona,
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).format(new Date(iso));
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+
+<Base titulo={tipo?.nombre ?? 'No encontrado'} sinIndice={!!reservada}>
+  {
+    !tipo ? (
+      <NotFound />
+    ) : reservada ? (
+      <section class="contenedor angosto">
+        <h1>¡Listo! Tu cita está agendada</h1>
+        <p class="aviso es-exito" role="status">
+          {reservada.tipo.nombre}: {cuando(reservada.inicio, reservada.zona)} ({reservada.etiquetaZona}).
+        </p>
+        <p>Te enviamos la confirmación a tu correo, con el enlace para cambiarla o cancelarla.</p>
+      </section>
+    ) : (
+      <section class="contenedor angosto">
+        <p class="ayuda">
+          <a href="/agendar">Agendar</a>
+        </p>
+        <h1>{tipo.nombre}</h1>
+        {tipo.descripcion && <p>{tipo.descripcion}</p>}
+        <p class="ayuda">
+          {tipo.duracionMin} minutos{tipo.lugar.detalle ? ` · ${tipo.lugar.detalle}` : ''}
+          {tipo.pideDireccion ? ' · A domicilio' : ''} · {horarios?.etiquetaZona}
+        </p>
+        {vistaPrevia && <AvisoVistaPrevia />}
+        {errores[''] && (
+          <p class="aviso es-error" role="alert">
+            {errores['']}
+          </p>
+        )}
+        {tipo.eligeConQuien && tipo.personas.length > 0 && (
+          <>
+            <h2 class="h3">¿Con quién?</h2>
+            <nav class="personas" aria-label="¿Con quién?">
+              <a class="persona" href={`/agendar/${tipo.slug}`} aria-current={!elegida ? 'true' : undefined}>
+                <span class="persona-foto" aria-hidden="true">
+                  ?
+                </span>
+                Cualquiera
+              </a>
+              {tipo.personas.map((p) => (
+                <a
+                  class="persona"
+                  href={`/agendar/${tipo.slug}?persona=${encodeURIComponent(p.id)}`}
+                  aria-current={elegida?.id === p.id ? 'true' : undefined}
+                >
+                  {p.foto ? (
+                    <img class="persona-foto" src={p.foto} alt="" width="40" height="40" loading="lazy" />
+                  ) : (
+                    <span class="persona-foto" aria-hidden="true">
+                      {p.nombre.charAt(0)}
+                    </span>
+                  )}
+                  {p.nombre}
+                </a>
+              ))}
+            </nav>
+          </>
+        )}
+        <h2 class="h3">Elige el día</h2>
+        <nav class="dias" aria-label="Días">
+          {horarios?.dias.map((d) => (
+            <a
+              class="boton"
+              href={`/agendar/${tipo.slug}?dia=${d.fecha}${desde ? `&desde=${desde}` : ''}${conPersona}`}
+              aria-current={d.fecha === diaElegido ? 'date' : undefined}
+              aria-disabled={d.horarios.length === 0 ? 'true' : undefined}
+            >
+              {nombreDia(d.fecha)}
+            </a>
+          ))}
+        </nav>
+        <form method="post" novalidate class="formulario">
+          <fieldset class="horas">
+            <legend>Elige la hora</legend>
+            {!dia || dia.horarios.length === 0 ? (
+              <p class="ayuda">No quedan horas libres este día.</p>
+            ) : (
+              dia.horarios.map((h) => (
+                <label class="hora">
+                  <input type="radio" name="inicio" value={h.inicio} checked={valores.inicio === h.inicio} required />
+                  <span>{h.hora}</span>
+                </label>
+              ))
+            )}
+            {errores['inicio'] && <span class="error">{errores['inicio']}</span>}
+          </fieldset>
+          <div class="trampa" aria-hidden="true">
+            <label>
+              No llenar este campo <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" value={valores.nombre} autocomplete="name" required />
+            {errores['nombre'] && <span class="error">{errores['nombre']}</span>}
+          </div>
+          <div class="campo">
+            <label for="correo">Correo</label>
+            <input id="correo" name="correo" type="email" value={valores.correo} autocomplete="email" required />
+            {errores['correo'] && <span class="error">{errores['correo']}</span>}
+          </div>
+          <div class="campo">
+            <label for="telefono">
+              Teléfono <span class="ayuda">(opcional)</span>
+            </label>
+            <input id="telefono" name="telefono" type="tel" value={valores.telefono} autocomplete="tel" />
+          </div>
+          {tipo.pideDireccion && (
+            <>
+              <div class="campo">
+                <label for="direccion">Dirección de la visita</label>
+                <input
+                  id="direccion"
+                  name="direccion"
+                  value={valores.direccion}
+                  autocomplete="street-address"
+                  maxlength="200"
+                  required
+                />
+                {errores['direccion'] && <span class="error">{errores['direccion']}</span>}
+              </div>
+              <div class="campo">
+                <label for="referencia">
+                  Referencia <span class="ayuda">(opcional)</span>
+                </label>
+                <input id="referencia" name="referencia" value={valores.referencia} maxlength="200" />
+                {errores['referencia'] && <span class="error">{errores['referencia']}</span>}
+              </div>
+            </>
+          )}
+          <div class="campo">
+            <label for="notas">
+              Notas <span class="ayuda">(opcional)</span>
+            </label>
+            <textarea id="notas" name="notas" maxlength="500">{valores.notas}</textarea>
+          </div>
+          <button class="boton boton-principal" type="submit">
+            Agendar la cita
+          </button>
+        </form>
+      </section>
+    )
+  }
+</Base>

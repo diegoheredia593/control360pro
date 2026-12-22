@@ -1,0 +1,53 @@
+---
+/** Contacto: el formulario `contacto` (plataforma/formularios/contacto.json). Llega a la bandeja del portal. */
+import PaginaFormulario from '../components/PaginaFormulario.astro';
+import { api } from '../lib/datos';
+import { procesarFormulario } from '../lib/formularios';
+
+const estado = await procesarFormulario(Astro, 'contacto');
+const bloques = await api().bloques(['contacto']);
+const texto = (clave: string) => {
+  const v = bloques[`contacto.datos.${clave}`]?.valor;
+  return typeof v === 'string' && v.trim() ? v.trim() : undefined;
+};
+const intro = texto('texto');
+/** Los datos que el cliente edita en su portal (Contacto → Datos); los vacíos no se muestran. */
+const datos = [
+  ['Teléfono', texto('telefono')],
+  ['Dirección', texto('direccion')],
+  ['Horario', texto('horario')],
+  ['WhatsApp', texto('whatsapp')],
+].filter((d): d is [string, string] => !!d[1]);
+const tel = texto('telefono')?.replace(/[^\d+]/g, '');
+/** Un número de ejemplo (dice «ejemplo») no se vuelve enlace. */
+const real = (v: string | undefined) => !!v && !/ejemplo/i.test(v);
+const wa = texto('whatsapp')?.replace(/\D/g, '');
+---
+
+<PaginaFormulario
+  titulo="Contacto"
+  intro={intro}
+  estado={estado}
+  gracias="Gracias. Recibimos tu mensaje y te escribimos pronto."
+>
+  {
+    datos.length > 0 && (
+      <dl class="datos-contacto">
+        {datos.map(([nombre, valor]) => (
+          <div>
+            <dt>{nombre}</dt>
+            <dd>
+              {nombre === 'Teléfono' && real(valor) && tel && tel.length >= 7 ? (
+                <a href={`tel:${tel}`}>{valor}</a>
+              ) : nombre === 'WhatsApp' && real(valor) && wa && wa.length >= 8 ? (
+                <a href={`https://wa.me/${wa}`}>{valor}</a>
+              ) : (
+                valor
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+</PaginaFormulario>

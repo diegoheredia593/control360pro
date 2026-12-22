@@ -1,0 +1,54 @@
+{
+  "key": "servicios",
+  "label": "Servicios",
+  "singular": "servicio",
+  "gender": "m",
+  "description": "Lo que ofrece el negocio.",
+  "titleField": "titulo",
+  "slugField": "slug",
+  "sortBy": "order",
+  "fields": [
+    {
+      "name": "titulo",
+      "control": "text",
+      "label": "Título",
+      "required": true,
+      "max": 80
+    },
+    {
+      "name": "slug",
+      "control": "slug",
+      "label": "Dirección",
+      "required": true,
+      "from": "titulo"
+    },
+    {
+      "name": "resumen",
+      "control": "textLong",
+      "label": "Resumen",
+      "required": false,
+      "max": 300
+    },
+    {
+      "name": "precio",
+      "control": "text",
+      "label": "Precio (texto)",
+      "required": false,
+      "max": 60,
+      "help": "Por ejemplo «Desde $40». Vacío: no se muestra."
+    },
+    {
+      "name": "foto",
+      "control": "image",
+      "label": "Foto",
+      "required": false,
+      "aspectRatio": "3:2"
+    },
+    {
+      "name": "descripcion",
+      "control": "rich",
+      "label": "Descripción",
+      "required": false
+    }
+  ]
+}

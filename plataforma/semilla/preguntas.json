@@ -1,0 +1,32 @@
+[
+  {
+    "idOrigen": "preguntas-1",
+    "slug": null,
+    "estado": "visible",
+    "orden": 0,
+    "datos": {
+      "pregunta": "Pregunta de ejemplo 1",
+      "respuesta": "Respuesta de ejemplo: lo que el negocio contesta a esta pregunta, en dos o tres líneas."
+    }
+  },
+  {
+    "idOrigen": "preguntas-2",
+    "slug": null,
+    "estado": "visible",
+    "orden": 1,
+    "datos": {
+      "pregunta": "Pregunta de ejemplo 2",
+      "respuesta": "Respuesta de ejemplo: lo que el negocio contesta a esta pregunta, en dos o tres líneas."
+    }
+  },
+  {
+    "idOrigen": "preguntas-3",
+    "slug": null,
+    "estado": "visible",
+    "orden": 2,
+    "datos": {
+      "pregunta": "Pregunta de ejemplo 3",
+      "respuesta": "Respuesta de ejemplo: lo que el negocio contesta a esta pregunta, en dos o tres líneas."
+    }
+  }
+]

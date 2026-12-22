@@ -1,0 +1,42 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // CAMBIAR: el nombre del Worker del sitio del cliente (p. ej. "cumbre-web").
+  "name": "plantilla-sitio",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "binding": "ASSETS", "directory": "./dist" },
+  // La plataforma por service binding (nunca por workers.dev). La llave va como secreto:
+  //   wrangler secret put PLATAFORMA_LLAVE
+  "services": [{ "binding": "PLATAFORMA", "service": "agencia-plataforma" }],
+  // Los registros de cada petición guardan la dirección, y /compra/<token> lleva el token del pedido: apagados.
+  // Lo que el código escriba con console.error sigue llegando.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
+  // CAMBIAR al publicar: el dominio del cliente.
+  // "routes": [{ "pattern": "www.cliente.ec", "custom_domain": true }],
+  "workers_dev": false,
+  "env": {
+    // Solo para probar la plantilla contra el entorno de pruebas de la plataforma (verificar-17a1, 19a2 y W1). El
+    // Worker conserva su nombre de antes del W1 (`plantilla-tienda-pruebas`): cambiarlo crearía otro.
+    "pruebas": {
+      "name": "plantilla-tienda-pruebas",
+      "services": [{ "binding": "PLATAFORMA", "service": "agencia-plataforma-pruebas" }],
+      // La zona equatorial.dev tiene la ruta `*/*` del Worker de producción, y una ruta GANA sobre el dominio propio
+      // de otro Worker: por eso también la ruta más específica de este host (como hace el Worker de pruebas).
+      "routes": [
+        { "pattern": "tienda-pruebas.equatorial.dev", "custom_domain": true },
+        { "pattern": "tienda-pruebas.equatorial.dev/*", "zone_name": "equatorial.dev" },
+      ],
+      "workers_dev": false,
+    },
+    // W1: la vista previa publicada (`npm run vista:publicar`). SIN service binding a la plataforma y sin llave: solo
+    // datos de ejemplo de `plataforma/`, con clave, franja y noindex. El comando le pone el nombre `<cliente>-vista` y
+    // la dirección `<cliente>-vista.equatorial.dev` al compilar; nunca se publica con este nombre.
+    "vista": {
+      "name": "sitio-vista",
+      "services": [],
+      "vars": { "VISTA_PREVIA": "si" },
+      "workers_dev": false,
+    },
+  },
+}

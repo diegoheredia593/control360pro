@@ -1,0 +1,35 @@
+[
+  {
+    "idOrigen": "testimonios-1",
+    "slug": null,
+    "estado": "visible",
+    "orden": 0,
+    "datos": {
+      "nombre": "Persona de ejemplo 1",
+      "texto": "Testimonio de ejemplo: lo que una persona contó de su experiencia.",
+      "detalle": "Cliente de ejemplo"
+    }
+  },
+  {
+    "idOrigen": "testimonios-2",
+    "slug": null,
+    "estado": "visible",
+    "orden": 1,
+    "datos": {
+      "nombre": "Persona de ejemplo 2",
+      "texto": "Testimonio de ejemplo: lo que una persona contó de su experiencia.",
+      "detalle": "Cliente de ejemplo"
+    }
+  },
+  {
+    "idOrigen": "testimonios-3",
+    "slug": null,
+    "estado": "visible",
+    "orden": 2,
+    "datos": {
+      "nombre": "Persona de ejemplo 3",
+      "texto": "Testimonio de ejemplo: lo que una persona contó de su experiencia.",
+      "detalle": "Cliente de ejemplo"
+    }
+  }
+]

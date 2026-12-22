@@ -1,0 +1,54 @@
+---
+/** Un servicio: su foto, su descripción y los botones para pedir cotización o agendar (si están encendidos). */
+import Foto from '../../components/Foto.astro';
+import NotFound from '../../components/NotFound.astro';
+import Base from '../../layouts/Base.astro';
+import { foto, html, texto } from '../../lib/contenido';
+import { api } from '../../lib/datos';
+import { AGENDA_ENLACE, SECCIONES } from '../../lib/secciones';
+
+const slug = Astro.params.slug ?? '';
+const s = /^[a-z0-9-]{1,120}$/.test(slug) ? await api().elemento('servicios', slug) : null;
+if (!s) Astro.response.status = 404;
+const titulo = texto(s?.['titulo']);
+const f = foto(s?.['foto']);
+const agendar = SECCIONES.agenda === 'propia' ? '/agendar' : SECCIONES.agenda === 'enlace' ? AGENDA_ENLACE : '';
+---
+
+<Base titulo={titulo || 'No encontrado'} descripcion={texto(s?.['resumen']) || undefined}>
+  {
+    !s ? (
+      <NotFound />
+    ) : (
+      <article class="contenedor ficha">
+        <div>{f && <Foto foto={f} carga="eager" />}</div>
+        <div>
+          <p class="ayuda">
+            <a href="/servicios">Servicios</a>
+          </p>
+          <h1>{titulo}</h1>
+          {texto(s['precio']) && <p class="precio">{texto(s['precio'])}</p>}
+          {texto(s['resumen']) && <p class="entradilla">{texto(s['resumen'])}</p>}
+          <div class="prosa" set:html={html(s['descripcion'])} />
+          <p class="acciones">
+            {SECCIONES.formularios.cotizacion && (
+              <a class="boton boton-principal" href={`/cotizar?interes=${encodeURIComponent(titulo)}`}>
+                Pedir cotización
+              </a>
+            )}
+            {agendar && (
+              <a class="boton" href={agendar}>
+                Agendar una cita
+              </a>
+            )}
+            {!SECCIONES.formularios.cotizacion && SECCIONES.formularios.contacto && (
+              <a class="boton" href="/contacto">
+                Escríbenos
+              </a>
+            )}
+          </p>
+        </div>
+      </article>
+    )
+  }
+</Base>

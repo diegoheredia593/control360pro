@@ -1,0 +1,20 @@
+{
+  "key": "suscripcion",
+  "label": "Suscripción",
+  "active": true,
+  "fields": [
+    {
+      "name": "correo",
+      "label": "Correo",
+      "type": "email",
+      "required": true
+    },
+    {
+      "name": "nombre",
+      "label": "Nombre",
+      "type": "text",
+      "required": false,
+      "max": 120
+    }
+  ]
+}

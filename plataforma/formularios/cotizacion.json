@@ -1,0 +1,48 @@
+{
+  "key": "cotizacion",
+  "label": "Pedir cotización",
+  "active": true,
+  "fields": [
+    {
+      "name": "nombre",
+      "label": "Nombre",
+      "type": "text",
+      "required": true,
+      "max": 120
+    },
+    {
+      "name": "correo",
+      "label": "Correo",
+      "type": "email",
+      "required": true
+    },
+    {
+      "name": "telefono",
+      "label": "Teléfono",
+      "type": "phone",
+      "required": false
+    },
+    {
+      "name": "interes",
+      "label": "Producto o servicio",
+      "type": "text",
+      "required": true,
+      "max": 200
+    },
+    {
+      "name": "mensaje",
+      "label": "Qué necesitas",
+      "type": "textLong",
+      "required": false,
+      "max": 2000
+    },
+    {
+      "name": "adjuntos",
+      "label": "Fotos o planos",
+      "type": "file",
+      "required": false,
+      "maxFiles": 3,
+      "maxMb": 5
+    }
+  ]
+}

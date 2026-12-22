@@ -1,0 +1,65 @@
+---
+/** Servicios: la colección `servicios` (plataforma/colecciones/servicios.json) y, si están encendidos, los testimonios. */
+import Foto from '../../components/Foto.astro';
+import Base from '../../layouts/Base.astro';
+import { foto, texto } from '../../lib/contenido';
+import { api } from '../../lib/datos';
+import { SECCIONES } from '../../lib/secciones';
+
+const sdk = api();
+const [lista, b, testimonios] = await Promise.all([
+  sdk.coleccion('servicios', { porPagina: 50 }),
+  sdk.bloques(['servicios']),
+  SECCIONES.testimonios ? sdk.coleccion('testimonios', { porPagina: 3 }) : { elementos: [] },
+]);
+const intro = texto(b['servicios.intro.texto']?.valor);
+---
+
+<Base titulo="Servicios" descripcion={intro || undefined}>
+  <section class="contenedor">
+    <h1>Servicios</h1>
+    {intro && <p class="entradilla">{intro}</p>}
+    {
+      lista.elementos.length === 0 ? (
+        <p class="vacio">Todavía no hay servicios publicados.</p>
+      ) : (
+        <ul class="grilla grilla-3">
+          {lista.elementos.map((s) => {
+            const f = foto(s['foto']);
+            return (
+              <li class="tarjeta">
+                {f && <Foto foto={f} sizes="(max-width: 767px) 100vw, 33vw" />}
+                <div class="tarjeta-cuerpo">
+                  <h2 class="h3">
+                    <a href={`/servicios/${texto(s['slug'])}`}>{texto(s['titulo'])}</a>
+                  </h2>
+                  <p>{texto(s['resumen'])}</p>
+                  {texto(s['precio']) && <p class="precio">{texto(s['precio'])}</p>}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
+  </section>
+  {
+    testimonios.elementos.length > 0 && (
+      <section class="contenedor bloque">
+        <h2>Lo que dicen</h2>
+        <ul class="grilla grilla-3">
+          {testimonios.elementos.map((t) => (
+            <li>
+              <figure class="testimonio">
+                <blockquote>{texto(t['texto'])}</blockquote>
+                <figcaption>
+                  <strong>{texto(t['nombre'])}</strong>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>

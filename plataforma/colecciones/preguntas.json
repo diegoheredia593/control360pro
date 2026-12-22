@@ -1,0 +1,25 @@
+{
+  "key": "preguntas",
+  "label": "Preguntas frecuentes",
+  "singular": "pregunta",
+  "gender": "f",
+  "description": "Lo que más preguntan los clientes, con su respuesta. Se muestran en la portada.",
+  "titleField": "pregunta",
+  "sortBy": "order",
+  "fields": [
+    {
+      "name": "pregunta",
+      "control": "text",
+      "label": "Pregunta",
+      "required": true,
+      "max": 160
+    },
+    {
+      "name": "respuesta",
+      "control": "textLong",
+      "label": "Respuesta",
+      "required": true,
+      "max": 1200
+    }
+  ]
+}

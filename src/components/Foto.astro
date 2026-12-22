@@ -1,0 +1,26 @@
+---
+/** Una foto con sus tamaños (srcset) y sus medidas, para que la página no salte al cargar. */
+import type { FotoVista } from '../lib/contenido';
+
+interface Props {
+  foto: FotoVista;
+  /** El ancho con que se ve (para elegir el tamaño): «(max-width: 767px) 100vw, 33vw». */
+  sizes?: string;
+  carga?: 'lazy' | 'eager';
+  class?: string;
+}
+
+const { foto, sizes = '(max-width: 767px) 100vw, 50vw', carga = 'lazy', class: clase } = Astro.props;
+---
+
+<img
+  class={clase}
+  src={foto.src}
+  srcset={foto.srcset}
+  sizes={foto.srcset ? sizes : undefined}
+  alt={foto.alt}
+  width={foto.width}
+  height={foto.height}
+  loading={carga}
+  decoding="async"
+/>

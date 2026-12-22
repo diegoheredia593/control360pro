@@ -1,0 +1,30 @@
+---
+/**
+ * Sprint X1: las preguntas frecuentes. Cada una es un <details>: abre y cierra sin JavaScript, con el teclado (Enter o
+ * espacio sobre la pregunta) y el lector de pantalla anuncia si está abierta o cerrada.
+ */
+import type { Pregunta } from '../lib/preguntas';
+
+interface Props {
+  preguntas: Pregunta[];
+  titulo?: string | undefined;
+}
+
+const { preguntas, titulo = 'Preguntas frecuentes' } = Astro.props;
+---
+
+{
+  preguntas.length > 0 && (
+    <section class="contenedor bloque" aria-labelledby="preguntas-frecuentes">
+      <h2 id="preguntas-frecuentes">{titulo}</h2>
+      <div class="preguntas">
+        {preguntas.map((p) => (
+          <details class="pregunta">
+            <summary>{p.pregunta}</summary>
+            <p>{p.respuesta}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}

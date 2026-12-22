@@ -1,0 +1,116 @@
+---
+/**
+ * Un formulario de la plataforma dibujado desde su definición (src/lib/formularios.ts). La página lo atiende con
+ * `procesarFormulario(Astro, clave)` y le pasa el estado. Sin JavaScript.
+ */
+import {
+  ACEPTA_ARCHIVOS,
+  archivosMax,
+  definicionFormulario,
+  maximo,
+  megasMax,
+  type EstadoFormulario,
+} from '../lib/formularios';
+import { vistaPrevia } from '../lib/datos';
+import AvisoVistaPrevia from './AvisoVistaPrevia.astro';
+
+interface Props {
+  estado: EstadoFormulario;
+  /** El texto del botón. */
+  boton?: string | undefined;
+  /** Lo que se ve después de enviarlo. */
+  gracias?: string | undefined;
+}
+
+const { estado, boton = 'Enviar', gracias = 'Gracias. Lo recibimos y te escribimos pronto.' } = Astro.props;
+const def = definicionFormulario(estado.clave);
+const id = (name: string) => `${estado.clave}-${name}`;
+const autocompletar: Record<string, string> = { nombre: 'name', correo: 'email', telefono: 'tel' };
+const conArchivos = def.fields.some((c) => c.type === 'file');
+const previa = vistaPrevia();
+---
+
+{
+  estado.enviado ? (
+    <p class="aviso es-exito" role="status">
+      {gracias}
+    </p>
+  ) : (
+    <form method="post" novalidate class="formulario" enctype={conArchivos ? 'multipart/form-data' : undefined}>
+      {estado.vistaPrevia && <AvisoVistaPrevia />}
+      {estado.errores[''] && (
+        <p class="aviso es-error" role="alert">
+          {estado.errores['']}
+        </p>
+      )}
+      <div class="trampa" aria-hidden="true">
+        <label>
+          No llenar este campo <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+      {def.fields.map((c) => {
+        const error = estado.errores[c.name];
+        const comun: Record<string, string | boolean | undefined> = {
+          id: id(c.name),
+          name: c.name,
+          required: c.required,
+          'aria-invalid': error ? 'true' : undefined,
+          'aria-describedby': error ? `e-${id(c.name)}` : undefined,
+        };
+        return (
+          <div class="campo">
+            <label for={id(c.name)}>
+              {c.label}
+              {!c.required && <span class="ayuda"> (opcional)</span>}
+            </label>
+            {c.type === 'file' ? (
+              <>
+                <input
+                  {...comun}
+                  type="file"
+                  accept={ACEPTA_ARCHIVOS}
+                  multiple={archivosMax(c) > 1}
+                  aria-describedby={`a-${id(c.name)}${error ? ` e-${id(c.name)}` : ''}`}
+                />
+                <span class="ayuda" id={`a-${id(c.name)}`}>
+                  JPG, PNG, WebP o PDF · hasta {archivosMax(c) > 1 ? `${archivosMax(c)} archivos de ` : ''}
+                  {megasMax(c)} MB{archivosMax(c) > 1 ? ' cada uno' : ''}.
+                  {previa && ' En la vista previa no se sube ningún archivo.'}
+                </span>
+              </>
+            ) : c.type === 'textLong' ? (
+              <textarea {...comun} maxlength={maximo(c)}>
+                {estado.valores[c.name]}
+              </textarea>
+            ) : c.type === 'option' ? (
+              <select {...comun}>
+                <option value="">Elige una opción</option>
+                {(c.options ?? []).map((o) => (
+                  <option value={o.value} selected={estado.valores[c.name] === o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                {...comun}
+                type={c.type === 'email' ? 'email' : c.type === 'phone' ? 'tel' : 'text'}
+                value={estado.valores[c.name]}
+                maxlength={maximo(c)}
+                autocomplete={autocompletar[c.name]}
+              />
+            )}
+            {error && (
+              <span class="error" id={`e-${id(c.name)}`}>
+                {error}
+              </span>
+            )}
+          </div>
+        );
+      })}
+      <button class="boton boton-principal" type="submit">
+        {boton}
+      </button>
+    </form>
+  )
+}

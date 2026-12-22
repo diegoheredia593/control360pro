@@ -1,0 +1,33 @@
+---
+/** El equipo: la colección `equipo`, con su foto, su cargo y una biografía corta. */
+import Foto from '../components/Foto.astro';
+import Base from '../layouts/Base.astro';
+import { foto, texto } from '../lib/contenido';
+import { api } from '../lib/datos';
+
+const sdk = api();
+const [lista, b] = await Promise.all([sdk.coleccion('equipo', { porPagina: 60 }), sdk.bloques(['equipo'])]);
+const intro = texto(b['equipo.intro.texto']?.valor);
+---
+
+<Base titulo="Equipo" descripcion={intro || undefined}>
+  <section class="contenedor">
+    <h1>Equipo</h1>
+    {intro && <p class="entradilla">{intro}</p>}
+    <ul class="grilla grilla-3">
+      {
+        lista.elementos.map((p) => {
+          const f = foto(p['foto']);
+          return (
+            <li class="persona">
+              {f && <Foto foto={f} sizes="(max-width: 767px) 50vw, 25vw" />}
+              <h2 class="h3">{texto(p['nombre'])}</h2>
+              {texto(p['cargo']) && <p class="ayuda">{texto(p['cargo'])}</p>}
+              {texto(p['bio']) && <p>{texto(p['bio'])}</p>}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+</Base>

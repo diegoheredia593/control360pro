@@ -1,0 +1,40 @@
+/*
+ * LA MARCA DEL SITIO: todo lo que define el diseño del cliente está aquí, y solo aquí. El resto del CSS (base.css) usa
+ * estas variables. Esto no es un tema: es la base neutra sobre la que se diseña.
+ *
+ * El pago y la página del pedido de la plataforma se dibujan dentro del sitio y toman su marca de las variables
+ * `--tp-*` de abajo (docs/tienda-en-sitios.md §5, repo de la plataforma): cambiar `--marca-acento` o `--marca-radio`
+ * cambia también el pago.
+ */
+:root {
+  /* Colores */
+  --marca-fondo: #fafaf9;
+  --marca-superficie: #ffffff;
+  --marca-texto: #1c1c1a;
+  --marca-texto-suave: #5c5c57;
+  --marca-borde: #e2e1dc;
+  --marca-acento: #1c1c1a;
+  --marca-texto-acento: #ffffff;
+  --marca-aviso: #8a4b00;
+  --marca-error: #b42318;
+  --marca-exito: #067647;
+
+  /* Tipografía: del sistema (sin fuentes externas). Cámbialas por las del cliente, alojadas en el propio sitio. */
+  --marca-fuente-texto: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --marca-fuente-titulos: Georgia, 'Times New Roman', serif;
+
+  /* Formas y medidas */
+  --marca-radio: 6px;
+  --marca-ancho: 1120px;
+
+  /* El pago y el pedido de la plataforma, con la misma marca */
+  --tp-acento: var(--marca-acento);
+  --tp-texto-acento: var(--marca-texto-acento);
+  --tp-fondo: var(--marca-superficie);
+  --tp-borde: var(--marca-borde);
+  --tp-texto-suave: var(--marca-texto-suave);
+  --tp-radio: var(--marca-radio);
+  --tp-error: var(--marca-error);
+  --tp-exito: var(--marca-exito);
+  --tp-aviso: var(--marca-aviso);
+}

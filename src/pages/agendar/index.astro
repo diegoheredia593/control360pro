@@ -1,0 +1,47 @@
+---
+/**
+ * W1 — la agenda dentro del sitio (SDK: `tiposDeCita`): los tipos de cita. Con uno solo, entra directo a elegir día y
+ * hora. Con `agenda: 'enlace'` (src/lib/secciones.ts) esta página no existe: el menú lleva a la página para agendar
+ * de la plataforma (docs/agenda-en-sitios.md del repo de la plataforma).
+ */
+import Base from '../../layouts/Base.astro';
+import { texto } from '../../lib/contenido';
+import { api } from '../../lib/datos';
+
+const sdk = api();
+const [{ tipos }, b] = await Promise.all([sdk.tiposDeCita(), sdk.bloques(['agenda'])]);
+if (tipos.length === 1) return Astro.redirect(`/agendar/${tipos[0]!.slug}`, 302);
+const intro = texto(b['agenda.intro.texto']?.valor);
+const LUGAR = { in_person: 'Presencial', phone: 'Llamada', video: 'Videollamada', home: 'A domicilio' } as const;
+---
+
+<Base titulo="Agendar una cita" descripcion={intro || undefined}>
+  <section class="contenedor angosto">
+    <h1>Agendar una cita</h1>
+    {intro && <p class="entradilla">{intro}</p>}
+    {
+      tipos.length === 0 ? (
+        <p class="vacio">Por ahora no hay citas disponibles.</p>
+      ) : (
+        <ul class="lineas">
+          {tipos.map((t) => (
+            <li class="linea">
+              <div>
+                <h2 class="h3">
+                  <a href={`/agendar/${t.slug}`}>{t.nombre}</a>
+                </h2>
+                {t.descripcion && <p>{t.descripcion}</p>}
+                <p class="ayuda">
+                  {t.duracionMin} minutos · {LUGAR[t.lugar.tipo]}
+                </p>
+              </div>
+              <a class="boton" href={`/agendar/${t.slug}`}>
+                Elegir
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+</Base>

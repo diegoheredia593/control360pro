@@ -1,0 +1,32 @@
+---
+/** Un evento en la cartelera: flyer, nombre, fecha, lugar y «Desde $X» (o su estado si no se vende). */
+import { formatearPrecio, type EventoResumen } from '@plataforma/sdk';
+import { ESTADO_EVENTO } from '../lib/eventos';
+
+interface Props {
+  evento: EventoResumen;
+}
+const { evento } = Astro.props;
+const href = `/entradas/${encodeURIComponent(evento.slug)}`;
+---
+
+<a class="tarjeta tarjeta-evento" href={href}>
+  <div class="foto foto-flyer">
+    {
+      evento.flyer && (
+        <img
+          src={evento.flyer.src}
+          alt=""
+          loading="lazy"
+          width={evento.flyer.width ?? undefined}
+          height={evento.flyer.height ?? undefined}
+        />
+      )
+    }
+    {evento.estado !== 'a-la-venta' && <span class="etiqueta">{ESTADO_EVENTO[evento.estado]}</span>}
+  </div>
+  <p class="ayuda">{evento.fechaTexto.corta}</p>
+  <h3>{evento.nombre}</h3>
+  <p class="ayuda">{evento.lugar}</p>
+  {evento.desde !== null && <p class="precio">Desde {formatearPrecio(evento.desde)}</p>}
+</a>

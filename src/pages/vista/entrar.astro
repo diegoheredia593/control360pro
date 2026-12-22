@@ -1,0 +1,60 @@
+---
+/**
+ * W1 — la puerta de la vista previa publicada (`<cliente>-vista.equatorial.dev`): pide la clave y, si abre, deja una
+ * cookie propia por 30 días (src/lib/vista.ts). Fuera de una vista publicada, esta página no existe.
+ */
+import Base from '../../layouts/Base.astro';
+import { vistaPublicada } from '../../lib/datos';
+import { COOKIE_VISTA, entrar, tieneClaves } from '../../lib/vista';
+
+if (!vistaPublicada()) return Astro.rewrite('/404');
+const volverPedido = Astro.url.searchParams.get('volver') ?? '/';
+// «Volver» solo a una página del propio sitio.
+const volver = /^\/(?!\/)[^\s]*$/.test(volverPedido) ? volverPedido : '/';
+let error = '';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const cookie = await entrar(String(form.get('clave') ?? '').slice(0, 100));
+  if (cookie) {
+    Astro.cookies.set(COOKIE_VISTA, cookie, {
+      path: '/',
+      httpOnly: true,
+      secure: Astro.url.protocol === 'https:',
+      sameSite: 'lax',
+      maxAge: 30 * 86400,
+    });
+    return Astro.redirect(volver, 303);
+  }
+  error = 'Esa clave no abre esta vista previa.';
+  Astro.response.status = 401;
+}
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+
+<Base titulo="Vista previa" sinIndice>
+  <section class="contenedor angosto">
+    <h1>Vista previa del sitio</h1>
+    <p>Esta es una vista previa privada. Escribe la clave que te dio la agencia.</p>
+    {
+      !tieneClaves() && (
+        <p class="aviso es-error" role="alert">
+          Esta vista previa todavía no tiene clave.
+        </p>
+      )
+    }
+    {
+      error && (
+        <p class="aviso es-error" role="alert">
+          {error}
+        </p>
+      )
+    }
+    <form method="post" class="formulario">
+      <div class="campo">
+        <label for="clave">Clave</label>
+        <input id="clave" name="clave" type="password" autocomplete="current-password" required />
+      </div>
+      <button class="boton boton-principal" type="submit">Entrar</button>
+    </form>
+  </section>
+</Base>

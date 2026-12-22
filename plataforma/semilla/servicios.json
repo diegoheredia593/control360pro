@@ -1,0 +1,59 @@
+[
+  {
+    "idOrigen": "servicios-1",
+    "slug": "servicio-de-ejemplo-1",
+    "estado": "visible",
+    "orden": 0,
+    "datos": {
+      "titulo": "Servicio de ejemplo 1",
+      "slug": "servicio-de-ejemplo-1",
+      "resumen": "Resumen de ejemplo: en una frase, qué incluye este servicio.",
+      "precio": "Desde $40",
+      "foto": {
+        "src": "/fotos/servicios/servicio-1.png",
+        "alt": "Foto de ejemplo: servicio 1",
+        "width": 1200,
+        "height": 800
+      },
+      "descripcion": "Descripción de ejemplo del servicio: qué incluye, cuánto dura y para quién es.\n\nUn segundo párrafo de ejemplo con los detalles que preguntan las personas."
+    }
+  },
+  {
+    "idOrigen": "servicios-2",
+    "slug": "servicio-de-ejemplo-2",
+    "estado": "visible",
+    "orden": 1,
+    "datos": {
+      "titulo": "Servicio de ejemplo 2",
+      "slug": "servicio-de-ejemplo-2",
+      "resumen": "Resumen de ejemplo: en una frase, qué incluye este servicio.",
+      "precio": "Desde $65",
+      "foto": {
+        "src": "/fotos/servicios/servicio-2.png",
+        "alt": "Foto de ejemplo: servicio 2",
+        "width": 1200,
+        "height": 800
+      },
+      "descripcion": "Descripción de ejemplo del servicio: qué incluye, cuánto dura y para quién es.\n\nUn segundo párrafo de ejemplo con los detalles que preguntan las personas."
+    }
+  },
+  {
+    "idOrigen": "servicios-3",
+    "slug": "servicio-de-ejemplo-3",
+    "estado": "visible",
+    "orden": 2,
+    "datos": {
+      "titulo": "Servicio de ejemplo 3",
+      "slug": "servicio-de-ejemplo-3",
+      "resumen": "Resumen de ejemplo: en una frase, qué incluye este servicio.",
+      "precio": "",
+      "foto": {
+        "src": "/fotos/servicios/servicio-3.png",
+        "alt": "Foto de ejemplo: servicio 3",
+        "width": 1200,
+        "height": 800
+      },
+      "descripcion": "Descripción de ejemplo del servicio: qué incluye, cuánto dura y para quién es.\n\nUn segundo párrafo de ejemplo con los detalles que preguntan las personas."
+    }
+  }
+]

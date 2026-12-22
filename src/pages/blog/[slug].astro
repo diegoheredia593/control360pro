@@ -1,0 +1,33 @@
+---
+/** Un artículo del blog. */
+import Foto from '../../components/Foto.astro';
+import NotFound from '../../components/NotFound.astro';
+import Base from '../../layouts/Base.astro';
+import { fecha, foto, html, texto } from '../../lib/contenido';
+import { api } from '../../lib/datos';
+import { NOMBRES } from '../../lib/secciones';
+
+const slug = Astro.params.slug ?? '';
+const a = /^[a-z0-9-]{1,120}$/.test(slug) ? await api().elemento('blog', slug) : null;
+if (!a) Astro.response.status = 404;
+const f = foto(a?.['portada']);
+const portada = f ? new URL(f.src, Astro.url).href : undefined;
+---
+
+<Base titulo={texto(a?.['titulo']) || 'No encontrado'} descripcion={texto(a?.['resumen']) || undefined} imagen={portada}>
+  {
+    !a ? (
+      <NotFound />
+    ) : (
+      <article class="contenedor angosto">
+        <p class="ayuda">
+          <a href="/blog">{NOMBRES.blog}</a> · {fecha(a['fecha'])}
+        </p>
+        <h1>{texto(a['titulo'])}</h1>
+        {texto(a['resumen']) && <p class="entradilla">{texto(a['resumen'])}</p>}
+        {f && <Foto foto={f} carga="eager" sizes="(max-width: 767px) 100vw, 720px" />}
+        <div class="prosa" set:html={html(a['cuerpo'])} />
+      </article>
+    )
+  }
+</Base>

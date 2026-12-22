@@ -1,0 +1,11 @@
+{
+  "name": "@plataforma/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SDK de la plataforma para el sitio. Copia vigente con `npm run plataforma:sdk`: no se edita a mano.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "plataformaSdk": "cb38fc12434ef0e9"
+}

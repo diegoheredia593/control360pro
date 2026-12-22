@@ -1,0 +1,39 @@
+{
+  "name": "control360pro",
+  "private": true,
+  "type": "module",
+  "description": "Sitio del cliente, empezado desde la plantilla de sitios de la plataforma (tipo «Servicios»).",
+  "cliente": "controld360",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check && npm run plataforma:validar",
+    "tipos": "wrangler types",
+    "plataforma:sdk": "node vendor/plataforma-sdk/bin/plataforma-sdk.mjs",
+    "plataforma:validar": "node vendor/plataforma-sdk/bin/plataforma-sincronizar.mjs --validar",
+    "plataforma:sincronizar": "node vendor/plataforma-sdk/bin/plataforma-sincronizar.mjs",
+    "plataforma:catalogo": "node vendor/plataforma-sdk/bin/plataforma-sincronizar.mjs --catalogo",
+    "vista:publicar": "node scripts/vista-previa.mjs publicar",
+    "vista:clave": "node scripts/vista-previa.mjs clave",
+    "vista:borrar": "node scripts/vista-previa.mjs borrar",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.5",
+    "@plataforma/sdk": "file:vendor/plataforma-sdk",
+    "astro": "^7.4.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "~6.0.3",
+    "wrangler": "^4.154.0"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "workerd": true,
+    "sharp": true
+  }
+}

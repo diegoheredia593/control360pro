@@ -1,0 +1,27 @@
+{
+  "key": "contacto",
+  "label": "Contacto",
+  "active": true,
+  "fields": [
+    {
+      "name": "nombre",
+      "label": "Nombre",
+      "type": "text",
+      "required": true,
+      "max": 120
+    },
+    {
+      "name": "correo",
+      "label": "Correo",
+      "type": "email",
+      "required": true
+    },
+    {
+      "name": "mensaje",
+      "label": "Mensaje",
+      "type": "textLong",
+      "required": true,
+      "max": 2000
+    }
+  ]
+}

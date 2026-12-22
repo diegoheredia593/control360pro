@@ -1,0 +1,19 @@
+---
+/**
+ * Pedir cotización: el formulario `cotizacion` (plataforma/formularios/cotizacion.json). Llega a la bandeja del portal del cliente.
+ * `?interes=` llena el campo «interes» (el producto, servicio, curso o propiedad desde el que se llegó).
+ */
+import PaginaFormulario from '../components/PaginaFormulario.astro';
+import { procesarFormulario } from '../lib/formularios';
+
+const interes = (Astro.url.searchParams.get('interes') ?? '').slice(0, 200);
+const estado = await procesarFormulario(Astro, 'cotizacion', { interes });
+---
+
+<PaginaFormulario
+  titulo="Pedir cotización"
+  intro="Cuéntanos qué necesitas y te enviamos una cotización."
+  estado={estado}
+  boton="Pedir cotización"
+  gracias="Gracias. Te enviamos la cotización pronto."
+/>

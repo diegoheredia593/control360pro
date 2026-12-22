@@ -1,0 +1,26 @@
+---
+/** Una página con un solo formulario (contacto, cotización, inscripción, suscripción, visita). Lo que va entre sus
+ *  etiquetas sale entre la introducción y el formulario. */
+import Base from '../layouts/Base.astro';
+import type { EstadoFormulario } from '../lib/formularios';
+import Formulario from './Formulario.astro';
+
+interface Props {
+  titulo: string;
+  intro?: string | undefined;
+  estado: EstadoFormulario;
+  boton?: string | undefined;
+  gracias?: string | undefined;
+}
+
+const { titulo, intro, estado, boton, gracias } = Astro.props;
+---
+
+<Base titulo={titulo} descripcion={intro}>
+  <section class="contenedor angosto">
+    <h1>{titulo}</h1>
+    {intro && <p>{intro}</p>}
+    <slot />
+    <Formulario estado={estado} boton={boton} gracias={gracias} />
+  </section>
+</Base>

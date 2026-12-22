@@ -1,0 +1,136 @@
+---
+/**
+ * El marco de todas las páginas: encabezado con el nombre y el menú (solo las secciones encendidas en
+ * src/lib/secciones.ts), el contenido y el pie. El nombre y el pie salen de los bloques «En todo el sitio»
+ * (plataforma/bloques.json → el portal del cliente). Las visitas se cuentan sin cookies (/visitas.js → /api/visita).
+ *
+ * En vista previa (src/lib/datos.ts): la franja «Vista previa» arriba y `noindex` (los buscadores no la indexan).
+ */
+import '../styles/marca.css';
+import '../styles/base.css';
+import { api, vistaPrevia } from '../lib/datos';
+import { SECCIONES, menu } from '../lib/secciones';
+
+interface Props {
+  titulo: string;
+  descripcion?: string | undefined;
+  /** Hojas de estilo extra (las del pago de la plataforma). */
+  estilos?: string[];
+  /** Páginas que no van a los buscadores (el pago, el pedido, el carrito). */
+  sinIndice?: boolean;
+  /** Sprint 19a-2: la imagen al compartir (Open Graph), absoluta. */
+  imagen?: string | undefined;
+  /** Sprint 19a-2: los datos estructurados ya escapados (`datosEstructuradosEvento(...).json`). */
+  datosEstructurados?: string | undefined;
+}
+
+const { titulo, descripcion, estilos = [], sinIndice = false, imagen, datosEstructurados } = Astro.props;
+
+let nombre = '';
+let pie = '';
+try {
+  const bloques = await api().bloques(['global']);
+  const valor = (clave: string) => {
+    const v = bloques[clave]?.valor;
+    return typeof v === 'string' ? v : '';
+  };
+  nombre = valor('global.marca.nombre');
+  pie = valor('global.pie.texto');
+} catch (error) {
+  // El encabezado no detiene la página (el pago tiene que verse igual): se registra y sigue con lo de siempre.
+  console.error('bloques', error instanceof Error ? error.message : error);
+}
+nombre ||= 'Inicio';
+
+const vista = vistaPrevia();
+const items = menu();
+const ruta = Astro.url.pathname;
+const actual = (href: string) =>
+  ruta === href || (href !== '/' && ruta.startsWith(`${href}/`)) ? ('page' as const) : undefined;
+const anio = new Date().getUTCFullYear();
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo === nombre ? nombre : `${titulo} · ${nombre}`}</title>
+    {descripcion && <meta name="description" content={descripcion} />}
+    {(sinIndice || vista) && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={titulo} />
+    {descripcion && <meta property="og:description" content={descripcion} />}
+    {imagen && <meta property="og:image" content={imagen} />}
+    {datosEstructurados && <script is:inline type="application/ld+json" set:html={datosEstructurados} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {estilos.map((href) => <link rel="stylesheet" href={href} />)}
+    <script is:inline src="/visitas.js" defer></script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    {
+      vista && (
+        <p class="franja-vista" role="note">
+          <strong>Vista previa</strong> · Los datos son de ejemplo y nada se envía.
+        </p>
+      )
+    }
+    <header class="encabezado">
+      <div class="contenedor">
+        <a class="marca-nombre" href="/">{nombre}</a>
+        <nav class="menu menu-ancho" aria-label="Principal">
+          {
+            items.map((i) => (
+              <a href={i.href} aria-current={actual(i.href)}>
+                {i.texto}
+              </a>
+            ))
+          }
+        </nav>
+        {
+          items.length > 0 && (
+            <details class="menu-movil">
+              <summary>Menú</summary>
+              <nav class="menu" aria-label="Principal (celular)">
+                {items.map((i) => (
+                  <a href={i.href} aria-current={actual(i.href)}>
+                    {i.texto}
+                  </a>
+                ))}
+              </nav>
+            </details>
+          )
+        }
+      </div>
+    </header>
+    <main id="contenido">
+      <slot />
+    </main>
+    <footer class="pie">
+      <div class="contenedor pie-columnas">
+        <div>
+          <p class="marca-nombre">{nombre}</p>
+          {pie && <p>{pie}</p>}
+          <p class="ayuda">© {anio} {nombre}</p>
+        </div>
+        {
+          SECCIONES.formularios.suscripcion && (
+            <form class="pie-suscripcion" method="post" action="/suscribirse">
+              <label for="pie-correo">Recibe nuestras novedades</label>
+              <div class="fila">
+                <input class="entrada" id="pie-correo" name="correo" type="email" autocomplete="email" required />
+                <button class="boton" type="submit">
+                  Suscribirme
+                </button>
+              </div>
+            </form>
+          )
+        }
+        <nav class="pie-enlaces" aria-label="Pie">
+          {items.slice(0, 6).map((i) => <a href={i.href}>{i.texto}</a>)}
+        </nav>
+      </div>
+    </footer>
+    <slot name="scripts" />
+  </body>
+</html>
