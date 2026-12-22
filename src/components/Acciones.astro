@@ -1,0 +1,28 @@
+---
+/** Las dos salidas del sitio: cotizar (la principal) y WhatsApp. Sin WhatsApp cargado, solo cotizar. */
+import { enlaceWhatsapp } from '../lib/whatsapp';
+
+interface Props {
+  boton?: string | undefined;
+  /** El dato «WhatsApp» de Contacto, tal cual. */
+  whatsapp?: string | undefined;
+  /** El servicio que queda elegido en el formulario (su dirección). */
+  servicio?: string | undefined;
+}
+
+const { boton, whatsapp = '', servicio } = Astro.props;
+const enlace = enlaceWhatsapp(whatsapp);
+---
+
+<p class="acciones">
+  <a class="boton boton-principal" href={servicio ? `/cotizar?servicio=${encodeURIComponent(servicio)}` : '/cotizar'}>
+    {boton || 'Cotizar mi evento'}
+  </a>
+  {
+    whatsapp.trim() && (
+      <a class="boton" href={enlace ?? '/contacto'}>
+        WhatsApp
+      </a>
+    )
+  }
+</p>

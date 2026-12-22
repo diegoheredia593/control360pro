@@ -5,8 +5,8 @@
     "estado": "visible",
     "orden": 0,
     "datos": {
-      "pregunta": "Pregunta de ejemplo 1",
-      "respuesta": "Respuesta de ejemplo: lo que el negocio contesta a esta pregunta, en dos o tres líneas."
+      "pregunta": "¿Puedo contratar solo la coordinación del día?",
+      "respuesta": "Sí. Si ya tienes el plan y los proveedores, revisamos los tiempos contigo antes y nos hacemos cargo el día del evento."
     }
   },
   {
@@ -15,8 +15,8 @@
     "estado": "visible",
     "orden": 1,
     "datos": {
-      "pregunta": "Pregunta de ejemplo 2",
-      "respuesta": "Respuesta de ejemplo: lo que el negocio contesta a esta pregunta, en dos o tres líneas."
+      "pregunta": "¿Cuánto cuesta?",
+      "respuesta": "Depende de la fecha, el lugar, el número de invitados y lo que necesites. Por eso todo se cotiza. Pide la tuya con esos datos y la preparamos."
     }
   },
   {
@@ -25,8 +25,28 @@
     "estado": "visible",
     "orden": 2,
     "datos": {
-      "pregunta": "Pregunta de ejemplo 3",
-      "respuesta": "Respuesta de ejemplo: lo que el negocio contesta a esta pregunta, en dos o tres líneas."
+      "pregunta": "¿Con cuánta anticipación debo escribirles?",
+      "respuesta": "Mientras antes, mejor: hay más opciones de lugar y de proveedores. Si tu fecha está cerca, escríbenos igual y te decimos qué se puede hacer."
+    }
+  },
+  {
+    "idOrigen": "preguntas-4",
+    "slug": null,
+    "estado": "visible",
+    "orden": 3,
+    "datos": {
+      "pregunta": "¿Trabajan con proveedores que ya contraté?",
+      "respuesta": "Sí. Nos pasas sus contactos y los sumamos al plan con sus horarios de ingreso y montaje."
+    }
+  },
+  {
+    "idOrigen": "preguntas-5",
+    "slug": null,
+    "estado": "visible",
+    "orden": 4,
+    "datos": {
+      "pregunta": "¿Hacen eventos fuera de Guayaquil?",
+      "respuesta": "Nuestra base es Guayaquil. Para otras ciudades, cuéntanos el lugar y la fecha y lo revisamos en la cotización."
     }
   }
 ]

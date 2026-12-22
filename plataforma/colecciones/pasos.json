@@ -1,0 +1,25 @@
+{
+  "key": "pasos",
+  "label": "Cómo trabajamos",
+  "singular": "paso",
+  "gender": "m",
+  "description": "Los pasos del trabajo, en orden. Se muestran en la portada.",
+  "titleField": "titulo",
+  "sortBy": "order",
+  "fields": [
+    {
+      "name": "titulo",
+      "control": "text",
+      "label": "Paso",
+      "required": true,
+      "max": 60
+    },
+    {
+      "name": "detalle",
+      "control": "textLong",
+      "label": "Qué pasa en este paso",
+      "required": true,
+      "max": 300
+    }
+  ]
+}

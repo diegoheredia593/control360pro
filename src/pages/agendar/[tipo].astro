@@ -88,6 +88,7 @@ const cuando = (iso: string, zona: string) =>
     minute: '2-digit',
     hour12: false,
   }).format(new Date(iso));
+const LUGAR = { in_person: 'Presencial', phone: 'Llamada', video: 'Videollamada', home: 'A domicilio' } as const;
 Astro.response.headers.set('Cache-Control', 'no-store');
 ---
 
@@ -96,24 +97,33 @@ Astro.response.headers.set('Cache-Control', 'no-store');
     !tipo ? (
       <NotFound />
     ) : reservada ? (
-      <section class="contenedor angosto">
-        <h1>¡Listo! Tu cita está agendada</h1>
+      <section class="contenedor pagina angosto">
+        <h1 class="titulo-cinta">
+          <span>Tu reunión está agendada</span>
+        </h1>
         <p class="aviso es-exito" role="status">
           {reservada.tipo.nombre}: {cuando(reservada.inicio, reservada.zona)} ({reservada.etiquetaZona}).
         </p>
         <p>Te enviamos la confirmación a tu correo, con el enlace para cambiarla o cancelarla.</p>
       </section>
     ) : (
-      <section class="contenedor angosto">
-        <p class="ayuda">
-          <a href="/agendar">Agendar</a>
-        </p>
-        <h1>{tipo.nombre}</h1>
+      <section class="contenedor pagina formulario-pagina">
+        <div>
+        {tipos.length > 1 && (
+          <p class="migas">
+            <a href="/agendar">Agendar</a>
+          </p>
+        )}
+        <h1 class="titulo-cinta">
+          <span>{tipo.nombre}</span>
+        </h1>
         {tipo.descripcion && <p>{tipo.descripcion}</p>}
         <p class="ayuda">
-          {tipo.duracionMin} minutos{tipo.lugar.detalle ? ` · ${tipo.lugar.detalle}` : ''}
-          {tipo.pideDireccion ? ' · A domicilio' : ''} · {horarios?.etiquetaZona}
+          {tipo.duracionMin} minutos · {LUGAR[tipo.lugar.tipo]}
+          {tipo.lugar.detalle ? ` · ${tipo.lugar.detalle}` : ''} · {horarios?.etiquetaZona}
         </p>
+        </div>
+        <div class="panel">
         {vistaPrevia && <AvisoVistaPrevia />}
         {errores[''] && (
           <p class="aviso es-error" role="alert">
@@ -228,9 +238,10 @@ Astro.response.headers.set('Cache-Control', 'no-store');
             <textarea id="notas" name="notas" maxlength="500">{valores.notas}</textarea>
           </div>
           <button class="boton boton-principal" type="submit">
-            Agendar la cita
+            Agendar la reunión
           </button>
         </form>
+        </div>
       </section>
     )
   }

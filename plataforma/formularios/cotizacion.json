@@ -18,31 +18,109 @@
     },
     {
       "name": "telefono",
-      "label": "Teléfono",
+      "label": "Teléfono o WhatsApp",
       "type": "phone",
-      "required": false
+      "required": true
     },
     {
-      "name": "interes",
-      "label": "Producto o servicio",
-      "type": "text",
+      "name": "tipoEvento",
+      "label": "Tipo de evento",
+      "type": "option",
       "required": true,
-      "max": 200
+      "options": [
+        {
+          "value": "lanzamiento",
+          "label": "Lanzamiento o activación de marca"
+        },
+        {
+          "value": "congreso",
+          "label": "Congreso, conferencia o capacitación"
+        },
+        {
+          "value": "empresa",
+          "label": "Celebración de empresa"
+        },
+        {
+          "value": "boda",
+          "label": "Boda"
+        },
+        {
+          "value": "quince",
+          "label": "Quince años"
+        },
+        {
+          "value": "fiesta",
+          "label": "Cumpleaños o fiesta privada"
+        },
+        {
+          "value": "otro",
+          "label": "Otro"
+        }
+      ]
     },
     {
-      "name": "mensaje",
-      "label": "Qué necesitas",
+      "name": "fecha",
+      "label": "Fecha aproximada",
+      "type": "text",
+      "required": false,
+      "max": 80
+    },
+    {
+      "name": "invitados",
+      "label": "Número de invitados",
+      "type": "text",
+      "required": false,
+      "max": 40
+    },
+    {
+      "name": "lugar",
+      "label": "Lugar o sector",
+      "type": "text",
+      "required": false,
+      "max": 160
+    },
+    {
+      "name": "servicio",
+      "label": "Servicio que necesitas",
+      "type": "option",
+      "required": false,
+      "options": [
+        {
+          "value": "produccion-integral",
+          "label": "Producción integral"
+        },
+        {
+          "value": "coordinacion-del-dia",
+          "label": "Coordinación del día"
+        },
+        {
+          "value": "logistica-y-montaje",
+          "label": "Logística y montaje"
+        },
+        {
+          "value": "proveedores",
+          "label": "Proveedores"
+        },
+        {
+          "value": "eventos-corporativos",
+          "label": "Eventos corporativos"
+        },
+        {
+          "value": "eventos-sociales",
+          "label": "Eventos sociales"
+        },
+        {
+          "value": "no-se",
+          "label": "Todavía no sé"
+        }
+      ]
+    },
+    {
+      "name": "detalles",
+      "label": "Cuéntanos más",
       "type": "textLong",
       "required": false,
       "max": 2000
-    },
-    {
-      "name": "adjuntos",
-      "label": "Fotos o planos",
-      "type": "file",
-      "required": false,
-      "maxFiles": 3,
-      "maxMb": 5
     }
   ]
 }

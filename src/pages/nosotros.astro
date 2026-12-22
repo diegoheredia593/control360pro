@@ -1,30 +1,43 @@
 ---
 /** Nosotros: textos editables (bloques de la página `nosotros` en plataforma/bloques.json → el portal del cliente). */
+import Acciones from '../components/Acciones.astro';
 import Foto from '../components/Foto.astro';
 import Base from '../layouts/Base.astro';
 import { foto, html, texto } from '../lib/contenido';
 import { api } from '../lib/datos';
 
-const b = await api().bloques(['nosotros']);
+const b = await api().bloques(['nosotros', 'inicio', 'contacto']);
 const titulo = texto(b['nosotros.historia.titulo']?.valor) || 'Nosotros';
 const imagen = foto(b['nosotros.historia.imagen']?.valor);
 const historia = html(b['nosotros.historia.texto']?.valor);
 const valores = html(b['nosotros.valores.texto']?.valor);
 ---
 
-<Base titulo={titulo}>
-  <section class="contenedor portada">
-    <div>
-      <h1>{titulo}</h1>
+<Base titulo="Nosotros" descripcion={titulo}>
+  <section class="contenedor pagina">
+    <h1 class="titulo-cinta"><span>{titulo}</span></h1>
+    <div class="dos-columnas">
       {historia && <div class="prosa" set:html={historia} />}
+      {
+        imagen && (
+          <div class="foto">
+            <Foto foto={imagen} carga="eager" />
+          </div>
+        )
+      }
     </div>
-    {imagen && <Foto foto={imagen} carga="eager" />}
   </section>
   {
     valores && (
-      <section class="contenedor bloque angosto">
-        <h2>Lo que nos importa</h2>
-        <div class="prosa" set:html={valores} />
+      <section class="hoja expectativas">
+        <div class="contenedor seccion">
+          <h2>{texto(b['nosotros.valores.titulo']?.valor) || 'Lo que puedes esperar'}</h2>
+          <div class="prosa" set:html={valores} />
+          <Acciones
+            boton={texto(b['inicio.portada.boton']?.valor)}
+            whatsapp={texto(b['contacto.datos.whatsapp']?.valor)}
+          />
+        </div>
       </section>
     )
   }

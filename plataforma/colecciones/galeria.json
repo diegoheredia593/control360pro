@@ -1,0 +1,32 @@
+{
+  "key": "galeria",
+  "label": "Galería",
+  "singular": "álbum",
+  "gender": "m",
+  "description": "Álbumes o proyectos con sus fotos.",
+  "titleField": "titulo",
+  "sortBy": "order",
+  "fields": [
+    {
+      "name": "titulo",
+      "control": "text",
+      "label": "Título",
+      "required": true,
+      "max": 80
+    },
+    {
+      "name": "descripcion",
+      "control": "textLong",
+      "label": "Descripción",
+      "required": false,
+      "max": 300
+    },
+    {
+      "name": "fotos",
+      "control": "gallery",
+      "label": "Fotos",
+      "required": true,
+      "max": 24
+    }
+  ]
+}

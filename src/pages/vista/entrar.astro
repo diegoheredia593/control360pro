@@ -32,8 +32,8 @@ Astro.response.headers.set('Cache-Control', 'no-store');
 ---
 
 <Base titulo="Vista previa" sinIndice>
-  <section class="contenedor angosto">
-    <h1>Vista previa del sitio</h1>
+  <section class="contenedor pagina angosto">
+    <h1 class="titulo-cinta"><span>Vista previa del sitio</span></h1>
     <p>Esta es una vista previa privada. Escribe la clave que te dio la agencia.</p>
     {
       !tieneClaves() && (

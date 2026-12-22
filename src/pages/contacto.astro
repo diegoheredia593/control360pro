@@ -3,6 +3,7 @@
 import PaginaFormulario from '../components/PaginaFormulario.astro';
 import { api } from '../lib/datos';
 import { procesarFormulario } from '../lib/formularios';
+import { enlaceWhatsapp } from '../lib/whatsapp';
 
 const estado = await procesarFormulario(Astro, 'contacto');
 const bloques = await api().bloques(['contacto']);
@@ -13,23 +14,26 @@ const texto = (clave: string) => {
 const intro = texto('texto');
 /** Los datos que el cliente edita en su portal (Contacto → Datos); los vacíos no se muestran. */
 const datos = [
-  ['Teléfono', texto('telefono')],
-  ['Dirección', texto('direccion')],
-  ['Horario', texto('horario')],
   ['WhatsApp', texto('whatsapp')],
+  ['Teléfono', texto('telefono')],
+  ['Correo', texto('correo')],
+  ['Zona', texto('direccion')],
+  ['Horario', texto('horario')],
 ].filter((d): d is [string, string] => !!d[1]);
 const tel = texto('telefono')?.replace(/[^\d+]/g, '');
 /** Un número de ejemplo (dice «ejemplo») no se vuelve enlace. */
 const real = (v: string | undefined) => !!v && !/ejemplo/i.test(v);
-const wa = texto('whatsapp')?.replace(/\D/g, '');
+const wa = enlaceWhatsapp(texto('whatsapp') ?? '');
 ---
 
 <PaginaFormulario
   titulo="Contacto"
   intro={intro}
   estado={estado}
+  boton="Enviar mensaje"
   gracias="Gracias. Recibimos tu mensaje y te escribimos pronto."
 >
+  <p><a href="/cotizar">Ir a cotizar mi evento</a></p>
   {
     datos.length > 0 && (
       <dl class="datos-contacto">
@@ -39,8 +43,10 @@ const wa = texto('whatsapp')?.replace(/\D/g, '');
             <dd>
               {nombre === 'Teléfono' && real(valor) && tel && tel.length >= 7 ? (
                 <a href={`tel:${tel}`}>{valor}</a>
-              ) : nombre === 'WhatsApp' && real(valor) && wa && wa.length >= 8 ? (
-                <a href={`https://wa.me/${wa}`}>{valor}</a>
+              ) : nombre === 'WhatsApp' && wa ? (
+                <a href={wa}>{valor}</a>
+              ) : nombre === 'Correo' && real(valor) ? (
+                <a href={`mailto:${valor}`}>{valor}</a>
               ) : (
                 valor
               )}

@@ -15,9 +15,9 @@ const intro = texto(b['agenda.intro.texto']?.valor);
 const LUGAR = { in_person: 'Presencial', phone: 'Llamada', video: 'Videollamada', home: 'A domicilio' } as const;
 ---
 
-<Base titulo="Agendar una cita" descripcion={intro || undefined}>
-  <section class="contenedor angosto">
-    <h1>Agendar una cita</h1>
+<Base titulo="Agendar una reunión" descripcion={intro || undefined}>
+  <section class="contenedor pagina angosto">
+    <h1 class="titulo-cinta"><span>Agenda una reunión</span></h1>
     {intro && <p class="entradilla">{intro}</p>}
     {
       tipos.length === 0 ? (

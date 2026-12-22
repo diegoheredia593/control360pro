@@ -1,0 +1,92 @@
+[
+  {
+    "idOrigen": "galeria-1",
+    "slug": null,
+    "estado": "visible",
+    "orden": 0,
+    "datos": {
+      "titulo": "Eventos corporativos (ejemplo)",
+      "descripcion": "Álbum de ejemplo. Aquí van lanzamientos, congresos y celebraciones de empresa.",
+      "fotos": [
+        {
+          "src": "/fotos/ejemplo/ejemplo-escenario.webp",
+          "alt": "Foto de ejemplo: un escenario con cinco haces de luz y público",
+          "width": 1200,
+          "height": 800
+        },
+        {
+          "src": "/fotos/ejemplo/ejemplo-atril.webp",
+          "alt": "Foto de ejemplo: un atril con micrófono frente a una pantalla",
+          "width": 1200,
+          "height": 800
+        },
+        {
+          "src": "/fotos/ejemplo/ejemplo-sillas.webp",
+          "alt": "Foto de ejemplo: sillas en filas frente a una tarima, vistas desde arriba",
+          "width": 1200,
+          "height": 800
+        }
+      ]
+    }
+  },
+  {
+    "idOrigen": "galeria-2",
+    "slug": null,
+    "estado": "visible",
+    "orden": 1,
+    "datos": {
+      "titulo": "Eventos sociales (ejemplo)",
+      "descripcion": "Álbum de ejemplo. Aquí van bodas, quince años y fiestas privadas.",
+      "fotos": [
+        {
+          "src": "/fotos/ejemplo/ejemplo-guirnalda.webp",
+          "alt": "Foto de ejemplo: una mesa larga servida bajo guirnaldas de luces",
+          "width": 1200,
+          "height": 800
+        },
+        {
+          "src": "/fotos/ejemplo/ejemplo-arco.webp",
+          "alt": "Foto de ejemplo: un arco de flores con sillas a los dos lados",
+          "width": 1200,
+          "height": 800
+        },
+        {
+          "src": "/fotos/ejemplo/ejemplo-mesas.webp",
+          "alt": "Foto de ejemplo: mesas redondas servidas, vistas desde arriba",
+          "width": 1200,
+          "height": 800
+        }
+      ]
+    }
+  },
+  {
+    "idOrigen": "galeria-3",
+    "slug": null,
+    "estado": "visible",
+    "orden": 2,
+    "datos": {
+      "titulo": "Detrás del montaje (ejemplo)",
+      "descripcion": "Álbum de ejemplo. Aquí va lo que pasa antes de que se abran las puertas.",
+      "fotos": [
+        {
+          "src": "/fotos/ejemplo/ejemplo-camion.webp",
+          "alt": "Foto de ejemplo: un camión con las puertas abiertas durante la descarga",
+          "width": 1200,
+          "height": 800
+        },
+        {
+          "src": "/fotos/ejemplo/ejemplo-cajas.webp",
+          "alt": "Foto de ejemplo: cajas de equipo apiladas antes de un montaje",
+          "width": 1200,
+          "height": 800
+        },
+        {
+          "src": "/fotos/ejemplo/ejemplo-marcas.webp",
+          "alt": "Foto de ejemplo: marcas de cinta negra en el piso de un montaje",
+          "width": 1200,
+          "height": 800
+        }
+      ]
+    }
+  }
+]

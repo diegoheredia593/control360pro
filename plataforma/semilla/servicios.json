@@ -1,59 +1,116 @@
 [
   {
     "idOrigen": "servicios-1",
-    "slug": "servicio-de-ejemplo-1",
+    "slug": "produccion-integral",
     "estado": "visible",
     "orden": 0,
     "datos": {
-      "titulo": "Servicio de ejemplo 1",
-      "slug": "servicio-de-ejemplo-1",
-      "resumen": "Resumen de ejemplo: en una frase, qué incluye este servicio.",
-      "precio": "Desde $40",
+      "titulo": "Producción integral",
+      "slug": "produccion-integral",
+      "resumen": "La idea, el presupuesto, los proveedores y la ejecución, con una sola persona a cargo.",
+      "precio": "",
       "foto": {
-        "src": "/fotos/servicios/servicio-1.png",
-        "alt": "Foto de ejemplo: servicio 1",
+        "src": "/fotos/ejemplo/ejemplo-mando.webp",
+        "alt": "Foto de ejemplo: una escaleta impresa junto a un radio",
         "width": 1200,
         "height": 800
       },
-      "descripcion": "Descripción de ejemplo del servicio: qué incluye, cuánto dura y para quién es.\n\nUn segundo párrafo de ejemplo con los detalles que preguntan las personas."
+      "descripcion": "Es el servicio completo: nos cuentas qué quieres lograr y nos encargamos de que ocurra. Definimos contigo el formato, armamos el presupuesto, buscamos y contratamos a los proveedores, y dirigimos el montaje, el evento y el desmontaje.\n\nTe conviene si no tienes tiempo de coordinar a varios proveedores, o si es la primera vez que organizas algo de este tamaño."
     }
   },
   {
     "idOrigen": "servicios-2",
-    "slug": "servicio-de-ejemplo-2",
+    "slug": "coordinacion-del-dia",
     "estado": "visible",
     "orden": 1,
     "datos": {
-      "titulo": "Servicio de ejemplo 2",
-      "slug": "servicio-de-ejemplo-2",
-      "resumen": "Resumen de ejemplo: en una frase, qué incluye este servicio.",
-      "precio": "Desde $65",
+      "titulo": "Coordinación del día",
+      "slug": "coordinacion-del-dia",
+      "resumen": "Tú ya lo planificaste. Nosotros hacemos que pase a la hora que tiene que pasar.",
+      "precio": "",
       "foto": {
-        "src": "/fotos/servicios/servicio-2.png",
-        "alt": "Foto de ejemplo: servicio 2",
+        "src": "/fotos/ejemplo/ejemplo-sillas.webp",
+        "alt": "Foto de ejemplo: sillas en filas frente a una tarima, vistas desde arriba",
         "width": 1200,
         "height": 800
       },
-      "descripcion": "Descripción de ejemplo del servicio: qué incluye, cuánto dura y para quién es.\n\nUn segundo párrafo de ejemplo con los detalles que preguntan las personas."
+      "descripcion": "Recibimos tu plan y tu lista de proveedores, revisamos que los tiempos calcen y armamos la escaleta: qué ocurre, a qué hora y quién responde. El día del evento coordinamos a todos para que tú puedas estar con tus invitados.\n\nTe conviene si ya contrataste casi todo y lo que falta es alguien que lo haga funcionar."
     }
   },
   {
     "idOrigen": "servicios-3",
-    "slug": "servicio-de-ejemplo-3",
+    "slug": "logistica-y-montaje",
     "estado": "visible",
     "orden": 2,
     "datos": {
-      "titulo": "Servicio de ejemplo 3",
-      "slug": "servicio-de-ejemplo-3",
-      "resumen": "Resumen de ejemplo: en una frase, qué incluye este servicio.",
+      "titulo": "Logística y montaje",
+      "slug": "logistica-y-montaje",
+      "resumen": "Ingresos, descargas, permisos, tiempos de armado y desmontaje.",
       "precio": "",
       "foto": {
-        "src": "/fotos/servicios/servicio-3.png",
-        "alt": "Foto de ejemplo: servicio 3",
+        "src": "/fotos/ejemplo/ejemplo-camion.webp",
+        "alt": "Foto de ejemplo: un camión con las puertas abiertas durante la descarga",
         "width": 1200,
         "height": 800
       },
-      "descripcion": "Descripción de ejemplo del servicio: qué incluye, cuánto dura y para quién es.\n\nUn segundo párrafo de ejemplo con los detalles que preguntan las personas."
+      "descripcion": "Organizamos el orden en que entra cada proveedor, los horarios de descarga, el espacio que necesita cada uno y los permisos que pida el lugar. Supervisamos el armado, la prueba general y el desmontaje.\n\nTe conviene si el lugar tiene horarios estrictos, accesos complicados o varios proveedores que montan el mismo día."
+    }
+  },
+  {
+    "idOrigen": "servicios-4",
+    "slug": "proveedores",
+    "estado": "visible",
+    "orden": 3,
+    "datos": {
+      "titulo": "Proveedores",
+      "slug": "proveedores",
+      "resumen": "Búsqueda, comparación y seguimiento de quien pone el sonido, la comida o las flores.",
+      "precio": "",
+      "foto": {
+        "src": "/fotos/ejemplo/ejemplo-cajas.webp",
+        "alt": "Foto de ejemplo: cajas de equipo apiladas antes de un montaje",
+        "width": 1200,
+        "height": 800
+      },
+      "descripcion": "Buscamos opciones para lo que necesitas, comparamos propuestas en igualdad de condiciones y hacemos el seguimiento hasta el día del evento: sonido, luces, catering, mobiliario, decoración, foto y video.\n\nTe conviene si sabes lo que quieres y no sabes a quién contratar."
+    }
+  },
+  {
+    "idOrigen": "servicios-5",
+    "slug": "eventos-corporativos",
+    "estado": "visible",
+    "orden": 4,
+    "datos": {
+      "titulo": "Eventos corporativos",
+      "slug": "eventos-corporativos",
+      "resumen": "Lanzamientos, congresos, activaciones y celebraciones de empresa.",
+      "precio": "",
+      "foto": {
+        "src": "/fotos/ejemplo/ejemplo-atril.webp",
+        "alt": "Foto de ejemplo: un atril con micrófono frente a una pantalla",
+        "width": 1200,
+        "height": 800
+      },
+      "descripcion": "Producimos eventos de empresa cuidando la imagen de la marca y los tiempos del programa: registro de asistentes, tarima, pantallas, presentadores, prensa y catering.\n\nTrabajamos junto con tu área de marketing, comunicación o talento humano, y con las agencias que ya tengas."
+    }
+  },
+  {
+    "idOrigen": "servicios-6",
+    "slug": "eventos-sociales",
+    "estado": "visible",
+    "orden": 5,
+    "datos": {
+      "titulo": "Eventos sociales",
+      "slug": "eventos-sociales",
+      "resumen": "Bodas, quince años, aniversarios y fiestas privadas.",
+      "precio": "",
+      "foto": {
+        "src": "/fotos/ejemplo/ejemplo-arco.webp",
+        "alt": "Foto de ejemplo: un arco de flores con sillas a los dos lados",
+        "width": 1200,
+        "height": 800
+      },
+      "descripcion": "Coordinamos la celebración completa o solo el día: ceremonia, recepción, música, comida y sorpresas. Cuidamos el orden de los momentos para que nadie de la familia tenga que estar pendiente del reloj.\n\nTe conviene si quieres vivir tu fiesta en lugar de dirigirla."
     }
   }
 ]

@@ -6,24 +6,19 @@
       "route": "/"
     },
     {
-      "key": "nosotros",
-      "name": "Nosotros",
-      "route": "/nosotros"
-    },
-    {
       "key": "servicios",
       "name": "Servicios",
       "route": "/servicios"
     },
     {
-      "key": "blog",
-      "name": "Blog",
-      "route": "/blog"
+      "key": "galeria",
+      "name": "Eventos",
+      "route": "/galeria"
     },
     {
-      "key": "equipo",
-      "name": "Equipo",
-      "route": "/equipo"
+      "key": "nosotros",
+      "name": "Nosotros",
+      "route": "/nosotros"
     },
     {
       "key": "agenda",
@@ -45,20 +40,22 @@
       ]
     },
     {
-      "collection": "testimonios",
-      "page": "inicio"
+      "collection": "galeria",
+      "page": "galeria",
+      "alsoOn": [
+        "inicio"
+      ]
+    },
+    {
+      "collection": "pasos",
+      "page": "inicio",
+      "alsoOn": [
+        "nosotros"
+      ]
     },
     {
       "collection": "preguntas",
       "page": "inicio"
-    },
-    {
-      "collection": "blog",
-      "page": "blog"
-    },
-    {
-      "collection": "equipo",
-      "page": "equipo"
     }
   ]
 }

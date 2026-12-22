@@ -8,8 +8,11 @@
  */
 import '../styles/marca.css';
 import '../styles/base.css';
+import '../styles/sitio.css';
+import Logo from '../components/Logo.astro';
 import { api, vistaPrevia } from '../lib/datos';
-import { SECCIONES, menu } from '../lib/secciones';
+import { menu } from '../lib/secciones';
+import { enlaceWhatsapp } from '../lib/whatsapp';
 
 interface Props {
   titulo: string;
@@ -28,19 +31,32 @@ const { titulo, descripcion, estilos = [], sinIndice = false, imagen, datosEstru
 
 let nombre = '';
 let pie = '';
+let cotizar = '';
+let contacto = { whatsapp: '', correo: '', zona: '' };
 try {
-  const bloques = await api().bloques(['global']);
+  const bloques = await api().bloques(['global', 'inicio', 'contacto']);
   const valor = (clave: string) => {
     const v = bloques[clave]?.valor;
     return typeof v === 'string' ? v : '';
   };
   nombre = valor('global.marca.nombre');
   pie = valor('global.pie.texto');
+  cotizar = valor('inicio.portada.boton');
+  contacto = {
+    whatsapp: valor('contacto.datos.whatsapp'),
+    correo: valor('contacto.datos.correo'),
+    zona: valor('contacto.datos.direccion'),
+  };
 } catch (error) {
   // El encabezado no detiene la página (el pago tiene que verse igual): se registra y sigue con lo de siempre.
   console.error('bloques', error instanceof Error ? error.message : error);
 }
-nombre ||= 'Inicio';
+nombre ||= 'controlD360';
+cotizar ||= 'Cotizar mi evento';
+const whatsapp = enlaceWhatsapp(contacto.whatsapp);
+const correoReal = !!contacto.correo && !/ejemplo/i.test(contacto.correo);
+/** La imagen al compartir: la de la página o la del sitio. */
+const compartir = imagen ?? new URL('/compartir.png', Astro.url).href;
 
 const vista = vistaPrevia();
 const items = menu();
@@ -60,7 +76,11 @@ const anio = new Date().getUTCFullYear();
     {(sinIndice || vista) && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={titulo} />
     {descripcion && <meta property="og:description" content={descripcion} />}
-    {imagen && <meta property="og:image" content={imagen} />}
+    <meta property="og:image" content={compartir} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#144533" />
+    <link rel="preload" href="/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="apple-touch-icon" href="/icono-180.png" />
     {datosEstructurados && <script is:inline type="application/ld+json" set:html={datosEstructurados} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {estilos.map((href) => <link rel="stylesheet" href={href} />)}
@@ -77,7 +97,7 @@ const anio = new Date().getUTCFullYear();
     }
     <header class="encabezado">
       <div class="contenedor">
-        <a class="marca-nombre" href="/">{nombre}</a>
+        <a class="encabezado-logo" href="/"><Logo nombre={`${nombre}, inicio`} /></a>
         <nav class="menu menu-ancho" aria-label="Principal">
           {
             items.map((i) => (
@@ -87,6 +107,7 @@ const anio = new Date().getUTCFullYear();
             ))
           }
         </nav>
+        <a class="boton boton-principal cotizar-ancho" href="/cotizar">{cotizar}</a>
         {
           items.length > 0 && (
             <details class="menu-movil">
@@ -97,6 +118,9 @@ const anio = new Date().getUTCFullYear();
                     {i.texto}
                   </a>
                 ))}
+                <a class="boton boton-principal" href="/cotizar">
+                  {cotizar}
+                </a>
               </nav>
             </details>
           )
@@ -106,29 +130,29 @@ const anio = new Date().getUTCFullYear();
     <main id="contenido">
       <slot />
     </main>
-    <footer class="pie">
+    <footer class="pie sobre-oscuro">
       <div class="contenedor pie-columnas">
         <div>
-          <p class="marca-nombre">{nombre}</p>
+          <span class="pie-logo"><Logo nombre={nombre} /></span>
           {pie && <p>{pie}</p>}
           <p class="ayuda">© {anio} {nombre}</p>
         </div>
-        {
-          SECCIONES.formularios.suscripcion && (
-            <form class="pie-suscripcion" method="post" action="/suscribirse">
-              <label for="pie-correo">Recibe nuestras novedades</label>
-              <div class="fila">
-                <input class="entrada" id="pie-correo" name="correo" type="email" autocomplete="email" required />
-                <button class="boton" type="submit">
-                  Suscribirme
-                </button>
-              </div>
-            </form>
-          )
-        }
         <nav class="pie-enlaces" aria-label="Pie">
-          {items.slice(0, 6).map((i) => <a href={i.href}>{i.texto}</a>)}
+          {items.map((i) => <a href={i.href}>{i.texto}</a>)}
+          <a href="/cotizar">Cotizar</a>
         </nav>
+        <div>
+          <h2>Hablemos</h2>
+          <ul class="pie-datos">
+            {contacto.whatsapp && <li>WhatsApp: {whatsapp ? <a href={whatsapp}>{contacto.whatsapp}</a> : contacto.whatsapp}</li>}
+            {
+              contacto.correo && (
+                <li>{correoReal ? <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a> : contacto.correo}</li>
+              )
+            }
+            {contacto.zona && <li>{contacto.zona}</li>}
+          </ul>
+        </div>
       </div>
     </footer>
     <slot name="scripts" />

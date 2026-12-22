@@ -17,6 +17,12 @@
       "required": true
     },
     {
+      "name": "telefono",
+      "label": "Teléfono",
+      "type": "phone",
+      "required": false
+    },
+    {
       "name": "mensaje",
       "label": "Mensaje",
       "type": "textLong",

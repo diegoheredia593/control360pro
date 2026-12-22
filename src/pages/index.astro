@@ -1,224 +1,124 @@
 ---
 /**
- * Inicio: la portada (bloques «Inicio → Portada», que el cliente edita en su portal) y un adelanto de cada sección
- * encendida en src/lib/secciones.ts. Una sección apagada no se pide (ni a la plataforma ni a `plataforma/`).
+ * Inicio: la portada con la escaleta, los servicios, cómo trabajamos, los eventos, las preguntas y el cierre. Los textos
+ * son bloques («Inicio» en el portal) y las listas, colecciones. Una sección apagada no se pide.
  */
-import EventCard from '../components/EventCard.astro';
+import Acciones from '../components/Acciones.astro';
+import Escaleta from '../components/Escaleta.astro';
 import Foto from '../components/Foto.astro';
 import PreguntasFrecuentes from '../components/PreguntasFrecuentes.astro';
-import ProductCard from '../components/ProductCard.astro';
 import Base from '../layouts/Base.astro';
-import { foto, texto } from '../lib/contenido';
+import { foto, fotos, texto } from '../lib/contenido';
 import { api, sinColeccion } from '../lib/datos';
 import { datosPreguntas, preguntasDe } from '../lib/preguntas';
-import { AGENDA_ENLACE, NOMBRES, SECCIONES } from '../lib/secciones';
+import { SECCIONES } from '../lib/secciones';
 
 const sdk = api();
 const vacio = { elementos: [] as Record<string, unknown>[] };
-const [blocks, servicios, listados, productos, eventos, testimonios, blog, faq] = await Promise.all([
-  sdk.bloques(['inicio']),
-  SECCIONES.servicios ? sdk.coleccion('servicios', { porPagina: 3 }).catch(sinColeccion) : vacio,
-  SECCIONES.listados ? sdk.coleccion('listados', { porPagina: 3 }).catch(sinColeccion) : vacio,
-  SECCIONES.tienda ? sdk.productos({ porPagina: 24 }) : { productos: [] },
-  SECCIONES.entradas ? sdk.eventos() : { proximos: [] },
-  SECCIONES.testimonios ? sdk.coleccion('testimonios', { porPagina: 3 }).catch(sinColeccion) : vacio,
-  SECCIONES.blog ? sdk.coleccion('blog', { porPagina: 3 }).catch(sinColeccion) : vacio,
+const [blocks, servicios, pasos, eventos, faq] = await Promise.all([
+  sdk.bloques(['inicio', 'contacto']),
+  SECCIONES.servicios ? sdk.coleccion('servicios', { porPagina: 12 }).catch(sinColeccion) : vacio,
+  sdk.coleccion('pasos', { porPagina: 8 }).catch(sinColeccion),
+  SECCIONES.galeria ? sdk.coleccion('galeria', { porPagina: 3 }).catch(sinColeccion) : vacio,
   SECCIONES.preguntas ? sdk.coleccion('preguntas', { porPagina: 20 }).catch(sinColeccion) : vacio,
 ]);
 const preguntas = preguntasDe(faq.elementos);
-// Sin caché si hay eventos o productos: «Desde», el estado y los descuentos cambian solos.
-if (SECCIONES.entradas || SECCIONES.tienda) Astro.response.headers.set('Cache-Control', 'no-store');
-
-const bloque = (clave: string) => blocks[clave]?.valor;
-const titulo = texto(bloque('inicio.portada.titulo')) || 'Inicio';
-const portada = foto(bloque('inicio.portada.imagen'));
-const destacados = [
-  ...productos.productos.filter((p) => p.destacado),
-  ...productos.productos.filter((p) => !p.destacado),
-].slice(0, 4);
-const proximos = eventos.proximos.slice(0, 3);
-
-/** El botón de la portada lleva a la primera sección encendida. */
-const principal =
-  (SECCIONES.servicios && '/servicios') ||
-  (SECCIONES.listados && '/listados') ||
-  (SECCIONES.tienda && '/tienda') ||
-  (SECCIONES.carta && '/carta') ||
-  (SECCIONES.entradas && '/entradas') ||
-  (SECCIONES.galeria && '/galeria') ||
-  (SECCIONES.blog && '/blog') ||
-  (SECCIONES.nosotros && '/nosotros') ||
-  '/contacto';
-const agendar = SECCIONES.agenda === 'propia' ? '/agendar' : SECCIONES.agenda === 'enlace' ? AGENDA_ENLACE : '';
+const b = (clave: string) => texto(blocks[clave]?.valor);
+const titulo = b('inicio.portada.titulo') || 'Inicio';
+const boton = b('inicio.portada.boton');
+const whatsapp = b('contacto.datos.whatsapp');
+/** La primera foto de cada álbum. */
+const muestra = eventos.elementos
+  .map((e) => ({ titulo: texto(e['titulo']), foto: fotos(e['fotos'])[0] ?? foto(e['foto']) }))
+  .filter((e) => !!e.foto);
 ---
 
 <Base
   titulo={titulo}
-  descripcion={texto(bloque('inicio.portada.texto')) || undefined}
+  descripcion={b('inicio.portada.texto') || undefined}
   datosEstructurados={datosPreguntas(preguntas)}
 >
-  <section class="contenedor portada">
-    <div>
-      <h1>{titulo}</h1>
-      {texto(bloque('inicio.portada.texto')) && <p class="entradilla">{texto(bloque('inicio.portada.texto'))}</p>}
-      <p class="acciones">
-        <a class="boton boton-principal" href={principal}>{texto(bloque('inicio.portada.boton')) || 'Conocer más'}</a>
-        {
-          agendar && (
-            <a class="boton" href={agendar}>
-              Agendar una cita
-            </a>
-          )
-        }
-      </p>
+  <section class="contenedor hero">
+    <div class="hero-arriba">
+      <h1 class="titulo-cinta"><span>{titulo}</span></h1>
+      <div class="hero-texto">
+        {b('inicio.portada.texto') && <p>{b('inicio.portada.texto')}</p>}
+        <Acciones boton={boton} whatsapp={whatsapp} />
+      </div>
     </div>
-    {portada && <Foto foto={portada} carga="eager" sizes="(max-width: 767px) 100vw, 50vw" />}
+    <Escaleta />
   </section>
 
   {
     servicios.elementos.length > 0 && (
-      <section class="contenedor bloque">
-        <h2>Servicios</h2>
-        <ul class="grilla grilla-3">
-          {servicios.elementos.map((s) => {
-            const f = foto(s['foto']);
-            return (
-              <li class="tarjeta">
-                {f && <Foto foto={f} sizes="(max-width: 767px) 100vw, 33vw" />}
-                <div class="tarjeta-cuerpo">
-                  <h3>
-                    <a href={`/servicios/${texto(s['slug'])}`}>{texto(s['titulo'])}</a>
-                  </h3>
-                  <p>{texto(s['resumen'])}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        <p>
-          <a href="/servicios">Ver todos los servicios</a>
-        </p>
-      </section>
-    )
-  }
-
-  {
-    listados.elementos.length > 0 && (
-      <section class="contenedor bloque">
-        <h2>{NOMBRES.listados}</h2>
-        <ul class="grilla grilla-3">
-          {listados.elementos.map((l) => {
-            const f = foto(l['foto']);
-            return (
-              <li class="tarjeta">
-                {f && <Foto foto={f} sizes="(max-width: 767px) 100vw, 33vw" />}
-                <div class="tarjeta-cuerpo">
-                  <h3>
-                    <a href={`/listados/${texto(l['slug'])}`}>{texto(l['titulo'])}</a>
-                  </h3>
-                  <p>{texto(l['resumen'])}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        <p>
-          <a href="/listados">Ver todo</a>
-        </p>
-      </section>
-    )
-  }
-
-  {
-    proximos.length > 0 && (
-      <section class="contenedor bloque">
-        <h2>Próximos eventos</h2>
-        <ul class="grilla grilla-eventos">
-          {proximos.map((e) => (
-            <li>
-              <EventCard evento={e} />
-            </li>
-          ))}
-        </ul>
-        <p>
-          <a href="/entradas">Ver todos los eventos</a>
-        </p>
-      </section>
-    )
-  }
-
-  {
-    destacados.length > 0 && (
-      <section class="contenedor bloque">
-        <h2>{SECCIONES.tienda === 'catalogo' ? 'Productos' : 'Destacados'}</h2>
-        <ul class="grilla">
-          {destacados.map((p) => (
-            <li>
-              <ProductCard producto={p} />
-            </li>
-          ))}
-        </ul>
-        <p>
-          <a href="/tienda">Ver todo</a>
-        </p>
-      </section>
-    )
-  }
-
-  {
-    SECCIONES.carta && (
-      <section class="contenedor bloque destacado">
-        <h2>Nuestra carta</h2>
-        <p>Mira los platos de hoy y haz tu pedido para llevar o a domicilio.</p>
-        <p>
-          <a class="boton boton-principal" href="/carta">
-            Ver la carta
-          </a>
-        </p>
-      </section>
-    )
-  }
-
-  {
-    testimonios.elementos.length > 0 && (
-      <section class="contenedor bloque">
-        <h2>Lo que dicen</h2>
-        <ul class="grilla grilla-3">
-          {testimonios.elementos.map((t) => (
-            <li>
-              <figure class="testimonio">
-                <blockquote>{texto(t['texto'])}</blockquote>
-                <figcaption>
-                  <strong>{texto(t['nombre'])}</strong>
-                  {texto(t['detalle']) && <span class="ayuda"> · {texto(t['detalle'])}</span>}
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
-
-  <PreguntasFrecuentes preguntas={preguntas} />
-
-  {
-    blog.elementos.length > 0 && (
-      <section class="contenedor bloque">
-        <h2>{NOMBRES.blog}</h2>
-        <ul class="grilla grilla-3">
-          {blog.elementos.map((a) => (
-            <li class="tarjeta">
-              <div class="tarjeta-cuerpo">
+      <section class="hoja">
+        <div class="contenedor seccion">
+          <h2 style="max-width: 15em">{b('inicio.servicios.titulo') || 'Servicios'}</h2>
+          <ul class="lista-servicios">
+            {servicios.elementos.map((s) => (
+              <li>
                 <h3>
-                  <a href={`/blog/${texto(a['slug'])}`}>{texto(a['titulo'])}</a>
+                  <a href={`/servicios/${texto(s['slug'])}`}>{texto(s['titulo'])}</a>
                 </h3>
-                <p>{texto(a['resumen'])}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+                <p>{texto(s['resumen'])}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     )
   }
+
+  {
+    pasos.elementos.length > 0 && (
+      <section class="banda-pino sobre-oscuro">
+        <div class="contenedor seccion">
+          <h2>{b('inicio.pasos.titulo') || 'Cómo trabajamos'}</h2>
+          <ol class="pasos">
+            {pasos.elementos.map((p) => (
+              <li>
+                <h3>{texto(p['titulo'])}</h3>
+                <p>{texto(p['detalle'])}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    muestra.length > 0 && (
+      <section class="contenedor seccion">
+        <h2>{b('inicio.eventos.titulo') || 'Eventos'}</h2>
+        <ul class="muestra">
+          {muestra.map((e, i) => (
+            <li>
+              <a href="/galeria">
+                {e.foto && <Foto foto={e.foto} sizes={i ? '(max-width: 767px) 100vw, 33vw' : '(max-width: 767px) 100vw, 66vw'} />}
+                {e.titulo}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="enlace-flecha" href="/galeria">
+          Ver todos los eventos
+        </a>
+      </section>
+    )
+  }
+
+  {
+    preguntas.length > 0 && (
+      <div class="hoja seccion">
+        <PreguntasFrecuentes preguntas={preguntas} />
+      </div>
+    )
+  }
+
+  <section class="contenedor seccion cierre">
+    <h2 class="titulo-cinta"><span>{b('inicio.cierre.titulo') || '¿Ya tienes fecha?'}</span></h2>
+    {b('inicio.cierre.texto') && <p>{b('inicio.cierre.texto')}</p>}
+    <Acciones boton={boton} whatsapp={whatsapp} />
+  </section>
 </Base>

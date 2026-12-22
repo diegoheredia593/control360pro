@@ -1,0 +1,90 @@
+---
+/**
+ * La escaleta de la portada: un día de evento por áreas (en pantallas anchas) o por horas (en el celular). Es una
+ * ilustración con un día inventado, y lo dice; no son datos del cliente, por eso vive aquí y no en `plataforma/`.
+ */
+const DESDE = 6;
+const HASTA = 24;
+const CLAVE = { hora: 19, texto: 'Puertas abiertas' };
+
+interface Tarea {
+  desde: number;
+  hasta: number;
+  texto: string;
+}
+const AREAS: { area: string; pino?: boolean; tareas: Tarea[] }[] = [
+  { area: 'Montaje', tareas: [{ desde: 6, hasta: 13, texto: 'Tarima, mesas y estructura' }] },
+  {
+    area: 'Sonido y luces',
+    tareas: [
+      { desde: 9, hasta: 14, texto: 'Instalación' },
+      { desde: 15, hasta: 17, texto: 'Prueba' },
+    ],
+  },
+  {
+    area: 'Catering',
+    tareas: [
+      { desde: 13, hasta: 18, texto: 'Cocina y servicio' },
+      { desde: 19, hasta: 23, texto: 'Cena' },
+    ],
+  },
+  { area: 'Invitados', tareas: [{ desde: 19, hasta: 24, texto: 'Recepción y programa' }] },
+  {
+    area: 'Coordinación',
+    pino: true,
+    tareas: [{ desde: 6, hasta: 24, texto: 'De la primera descarga al último camión' }],
+  },
+];
+const DIA: { hora: number; texto: string; pino?: boolean }[] = [
+  { hora: 6, texto: 'Ingresan los proveedores' },
+  { hora: 9, texto: 'Sonido y luces en montaje' },
+  { hora: 15, texto: 'Prueba general' },
+  { hora: CLAVE.hora, texto: CLAVE.texto, pino: true },
+  { hora: 24, texto: 'Sale el último camión' },
+];
+const hora = (h: number) => `${String(h).padStart(2, '0')}:00`;
+const pct = (h: number) => ((h - DESDE) / (HASTA - DESDE)) * 100;
+/** El turno de cada tarea al pegarse la cinta: por hora de inicio. */
+const orden = AREAS.flatMap((a) => a.tareas).sort((a, b) => a.desde - b.desde);
+---
+
+<figure class="escaleta">
+  <div class="escaleta-tabla">
+    <div class="escaleta-horas" aria-hidden="true">
+      {[6, 9, 12, 15, 18, 21].map((h) => <span style={`--x:${pct(h)}%`}>{hora(h)}</span>)}
+    </div>
+    <ul>
+      {
+        AREAS.map((a) => (
+          <li>
+            <strong>{a.area}</strong>
+            <ul>
+              {a.tareas.map((t) => (
+                <li style={`--x:${pct(t.desde)}%;--w:${pct(t.hasta) - pct(t.desde)}%;--i:${orden.indexOf(t)}`}>
+                  <span class:list={['tira', { pino: a.pino }]}>
+                    {t.texto}
+                    <span class="sr-only">
+                      , de {hora(t.desde)} a {hora(t.hasta)}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="escaleta-clave" style={`--p:${pct(CLAVE.hora) / 100}`}><span>{hora(CLAVE.hora)} {CLAVE.texto}</span></p>
+  </div>
+  <ol class="escaleta-lista">
+    {
+      DIA.map((d, i) => (
+        <li style={`--i:${i}`}>
+          <time>{hora(d.hora)}</time>
+          <span class:list={['tira', { pino: d.pino }]}>{d.texto}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption>Escaleta de ejemplo: así se ve un día de evento desde nuestro lado.</figcaption>
+</figure>

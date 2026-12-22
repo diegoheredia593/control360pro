@@ -4,13 +4,13 @@
     "page": "global",
     "section": "marca",
     "label": "Nombre del negocio",
-    "help": "Va en el encabezado y en el título de cada página.",
+    "help": "Va en el título de cada página y en el pie. El logo es un dibujo aparte.",
     "control": "text",
     "level": "content",
     "maxLength": 60,
     "required": true,
     "order": 0,
-    "value": "Negocio de ejemplo"
+    "value": "controlD360"
   },
   {
     "key": "global.pie.texto",
@@ -23,7 +23,7 @@
     "maxLength": 160,
     "required": false,
     "order": 1,
-    "value": "Texto de ejemplo del pie de página."
+    "value": "Logística, coordinación y producción de eventos en Guayaquil."
   },
   {
     "key": "inicio.portada.titulo",
@@ -36,7 +36,7 @@
     "maxLength": 90,
     "required": true,
     "order": 2,
-    "value": "[Ejemplo] El título de la portada"
+    "value": "Tu evento, bajo control de principio a fin"
   },
   {
     "key": "inicio.portada.texto",
@@ -49,95 +49,85 @@
     "maxLength": 300,
     "required": false,
     "order": 3,
-    "value": "Texto de ejemplo. Aquí va, en una o dos frases, qué hace el negocio y para quién."
+    "value": "Logística, coordinación y producción de eventos en Guayaquil. Más de 10 años detrás de cada montaje."
   },
   {
     "key": "inicio.portada.boton",
     "page": "inicio",
     "section": "portada",
-    "label": "Texto del botón de la portada",
-    "help": null,
+    "label": "Texto del botón de cotizar",
+    "help": "Es el botón principal: sale en el encabezado, la portada y el cierre.",
     "control": "text",
     "level": "content",
     "maxLength": 40,
     "required": false,
     "order": 4,
-    "value": "Conocer más"
+    "value": "Cotizar mi evento"
   },
   {
-    "key": "inicio.portada.imagen",
+    "key": "inicio.servicios.titulo",
     "page": "inicio",
-    "section": "portada",
-    "label": "Imagen de la portada",
+    "section": "servicios",
+    "label": "Servicios: título",
     "help": null,
-    "control": "image",
+    "control": "text",
     "level": "content",
-    "maxLength": null,
+    "maxLength": 90,
     "required": false,
     "order": 5,
-    "value": {
-      "src": "/fotos/portada.png",
-      "alt": "Foto de ejemplo: la portada",
-      "width": 1200,
-      "height": 800
-    }
+    "value": "Contrata todo el evento o solo la parte que te falta"
   },
   {
-    "key": "nosotros.historia.titulo",
-    "page": "nosotros",
-    "section": "historia",
-    "label": "Título",
+    "key": "inicio.pasos.titulo",
+    "page": "inicio",
+    "section": "pasos",
+    "label": "Cómo trabajamos: título",
     "help": null,
     "control": "text",
     "level": "content",
     "maxLength": 90,
     "required": false,
     "order": 6,
-    "value": "[Ejemplo] Quiénes somos"
+    "value": "Cómo trabajamos"
   },
   {
-    "key": "nosotros.historia.texto",
-    "page": "nosotros",
-    "section": "historia",
-    "label": "Nuestra historia",
+    "key": "inicio.eventos.titulo",
+    "page": "inicio",
+    "section": "eventos",
+    "label": "Eventos: título",
     "help": null,
-    "control": "rich",
+    "control": "text",
     "level": "content",
-    "maxLength": 3000,
+    "maxLength": 90,
     "required": false,
     "order": 7,
-    "value": "Texto de ejemplo. Aquí va la historia del negocio: cuándo empezó, qué lo hace distinto y a quién atiende.\n\nUn segundo párrafo de ejemplo: lo que el negocio quiere que las personas sepan antes de escribirle."
+    "value": "Del primer cable a la última canción"
   },
   {
-    "key": "nosotros.historia.imagen",
-    "page": "nosotros",
-    "section": "historia",
-    "label": "Foto de Nosotros",
+    "key": "inicio.cierre.titulo",
+    "page": "inicio",
+    "section": "cierre",
+    "label": "Cierre: título",
     "help": null,
-    "control": "image",
+    "control": "text",
     "level": "content",
-    "maxLength": null,
+    "maxLength": 90,
     "required": false,
     "order": 8,
-    "value": {
-      "src": "/fotos/nosotros.png",
-      "alt": "Foto de ejemplo: nosotros",
-      "width": 1200,
-      "height": 800
-    }
+    "value": "¿Ya tienes fecha?"
   },
   {
-    "key": "nosotros.valores.texto",
-    "page": "nosotros",
-    "section": "valores",
-    "label": "Lo que nos importa",
+    "key": "inicio.cierre.texto",
+    "page": "inicio",
+    "section": "cierre",
+    "label": "Cierre: texto",
     "help": null,
-    "control": "rich",
+    "control": "textLong",
     "level": "content",
-    "maxLength": 2000,
+    "maxLength": 300,
     "required": false,
     "order": 9,
-    "value": "Texto de ejemplo con los valores o la forma de trabajar del negocio."
+    "value": "Cuéntanos qué tipo de evento es, para cuándo y para cuántas personas. Con eso empezamos la cotización."
   },
   {
     "key": "servicios.intro.texto",
@@ -150,33 +140,90 @@
     "maxLength": 300,
     "required": false,
     "order": 10,
-    "value": "Texto de ejemplo: una frase que presenta los servicios."
+    "value": "Puedes contratar la producción completa o solo una parte. Todo se cotiza según la fecha, el lugar y el tamaño de tu evento."
   },
   {
-    "key": "blog.intro.texto",
-    "page": "blog",
+    "key": "galeria.intro.texto",
+    "page": "galeria",
     "section": "intro",
     "label": "Texto de presentación",
     "help": null,
     "control": "textLong",
     "level": "content",
     "maxLength": 300,
+    "required": false,
+    "order": 11,
+    "value": "Montajes corporativos y sociales, y lo que pasa antes de que lleguen los invitados. Las imágenes de esta página son de ejemplo."
+  },
+  {
+    "key": "nosotros.historia.titulo",
+    "page": "nosotros",
+    "section": "historia",
+    "label": "Título",
+    "help": null,
+    "control": "text",
+    "level": "content",
+    "maxLength": 90,
+    "required": false,
+    "order": 12,
+    "value": "La persona que sabe qué sigue"
+  },
+  {
+    "key": "nosotros.historia.texto",
+    "page": "nosotros",
+    "section": "historia",
+    "label": "Nuestra historia",
+    "help": null,
+    "control": "rich",
+    "level": "content",
+    "maxLength": 3000,
+    "required": false,
+    "order": 13,
+    "value": "En un evento pasan muchas cosas a la vez: llega el sonido, falta una mesa, el catering pregunta por dónde entra y los invitados ya están en camino. Alguien tiene que saber qué sigue. Ese es nuestro trabajo.\n\ncontrolD360 lleva más de 10 años en logística, coordinación y producción de eventos en Guayaquil. Planificamos, coordinamos a los proveedores y nos quedamos hasta que sale el último camión.\n\n[Ejemplo] Aquí va el nombre de la coordinadora y unas líneas sobre su recorrido."
+  },
+  {
+    "key": "nosotros.historia.imagen",
+    "page": "nosotros",
+    "section": "historia",
+    "label": "Foto de Nosotros",
+    "help": null,
+    "control": "image",
+    "level": "content",
+    "maxLength": null,
+    "required": false,
+    "order": 14,
+    "value": {
+      "src": "/fotos/ejemplo/ejemplo-mando.webp",
+      "alt": "Foto de ejemplo: una escaleta impresa junto a un radio",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
+    "key": "nosotros.valores.titulo",
+    "page": "nosotros",
+    "section": "valores",
+    "label": "Forma de trabajar: título",
+    "help": null,
+    "control": "text",
+    "level": "content",
+    "maxLength": 90,
+    "required": false,
+    "order": 15,
+    "value": "Lo que puedes esperar"
+  },
+  {
+    "key": "nosotros.valores.texto",
+    "page": "nosotros",
+    "section": "valores",
+    "label": "Forma de trabajar",
+    "help": null,
+    "control": "rich",
+    "level": "content",
+    "maxLength": 2000,
     "required": false,
     "order": 16,
-    "value": "Texto de ejemplo: una frase que presenta el blog."
-  },
-  {
-    "key": "equipo.intro.texto",
-    "page": "equipo",
-    "section": "intro",
-    "label": "Texto de presentación",
-    "help": null,
-    "control": "textLong",
-    "level": "content",
-    "maxLength": 300,
-    "required": false,
-    "order": 17,
-    "value": "Texto de ejemplo: una frase que presenta al equipo."
+    "value": "Un plan por escrito, con horas y responsables, antes del día del evento.\n\nUna sola persona a quien llamar, desde la primera reunión hasta el desmontaje.\n\nRespuestas claras: si algo no se puede en ese lugar, en esa fecha o con ese presupuesto, lo decimos a tiempo."
   },
   {
     "key": "agenda.intro.texto",
@@ -188,8 +235,8 @@
     "level": "content",
     "maxLength": 300,
     "required": false,
-    "order": 18,
-    "value": "Texto de ejemplo: elige el tipo de cita, el día y la hora."
+    "order": 17,
+    "value": "Elige el día y la hora de la primera reunión."
   },
   {
     "key": "contacto.datos.texto",
@@ -201,8 +248,21 @@
     "level": "content",
     "maxLength": 300,
     "required": false,
+    "order": 18,
+    "value": "Escríbenos con tu duda. Si ya tienes fecha y tipo de evento, te conviene más pedir la cotización."
+  },
+  {
+    "key": "contacto.datos.whatsapp",
+    "page": "contacto",
+    "section": "datos",
+    "label": "WhatsApp",
+    "help": "El número con el código del país, por ejemplo +593 99 123 4567. Con un número de verdad, los botones de WhatsApp abren el chat. Vacío, no se muestra.",
+    "control": "text",
+    "level": "content",
+    "maxLength": 40,
+    "required": false,
     "order": 19,
-    "value": "Texto de ejemplo: escríbenos y te respondemos pronto."
+    "value": "+593 99 000 0000 (ejemplo)"
   },
   {
     "key": "contacto.datos.telefono",
@@ -215,20 +275,33 @@
     "maxLength": 40,
     "required": false,
     "order": 20,
-    "value": "+593 2 000 0000 (ejemplo)"
+    "value": "+593 4 000 0000 (ejemplo)"
+  },
+  {
+    "key": "contacto.datos.correo",
+    "page": "contacto",
+    "section": "datos",
+    "label": "Correo",
+    "help": "El correo que ve el público. Vacío, no se muestra.",
+    "control": "text",
+    "level": "content",
+    "maxLength": 120,
+    "required": false,
+    "order": 21,
+    "value": "correo@ejemplo.com (ejemplo)"
   },
   {
     "key": "contacto.datos.direccion",
     "page": "contacto",
     "section": "datos",
-    "label": "Dirección",
+    "label": "Dirección o zona",
     "help": null,
     "control": "text",
     "level": "content",
     "maxLength": 160,
     "required": false,
-    "order": 21,
-    "value": "Dirección de ejemplo 123, Quito"
+    "order": 22,
+    "value": "Guayaquil, Ecuador"
   },
   {
     "key": "contacto.datos.horario",
@@ -240,20 +313,7 @@
     "level": "content",
     "maxLength": 120,
     "required": false,
-    "order": 22,
-    "value": "Lunes a viernes, de 9:00 a 18:00 (horario de ejemplo)"
-  },
-  {
-    "key": "contacto.datos.whatsapp",
-    "page": "contacto",
-    "section": "datos",
-    "label": "WhatsApp",
-    "help": "El número con el código del país, por ejemplo +593 99 123 4567. Vacío, no se muestra.",
-    "control": "text",
-    "level": "content",
-    "maxLength": 40,
-    "required": false,
     "order": 23,
-    "value": "+593 99 000 0000 (ejemplo)"
+    "value": "Lunes a viernes, de 9:00 a 18:00 (horario de ejemplo)"
   }
 ]

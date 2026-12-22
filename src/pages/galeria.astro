@@ -1,0 +1,43 @@
+---
+/** Eventos: la colección `galeria`, un álbum por elemento, con sus fotos. El nombre sale de NOMBRES.galeria. */
+import Acciones from '../components/Acciones.astro';
+import Foto from '../components/Foto.astro';
+import Base from '../layouts/Base.astro';
+import { fotos, texto } from '../lib/contenido';
+import { api } from '../lib/datos';
+import { NOMBRES } from '../lib/secciones';
+
+const sdk = api();
+const [lista, b] = await Promise.all([
+  sdk.coleccion('galeria', { porPagina: 30 }),
+  sdk.bloques(['galeria', 'inicio', 'contacto']),
+]);
+const intro = texto(b['galeria.intro.texto']?.valor);
+---
+
+<Base titulo={NOMBRES.galeria} descripcion={intro || undefined}>
+  <div class="contenedor pagina">
+    <h1 class="titulo-cinta"><span>{NOMBRES.galeria}</span></h1>
+    {intro && <p class="entradilla">{intro}</p>}
+    {
+      lista.elementos.map((album) => (
+        <section class="album">
+          <h2>{texto(album['titulo'])}</h2>
+          {texto(album['descripcion']) && <p>{texto(album['descripcion'])}</p>}
+          <ul class="grilla grilla-3 galeria">
+            {fotos(album['fotos']).map((f) => (
+              <li>
+                <a href={f.src}>
+                  <Foto foto={f} sizes="(max-width: 767px) 100vw, 33vw" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    <div class="album">
+      <Acciones boton={texto(b['inicio.portada.boton']?.valor)} whatsapp={texto(b['contacto.datos.whatsapp']?.valor)} />
+    </div>
+  </div>
+</Base>

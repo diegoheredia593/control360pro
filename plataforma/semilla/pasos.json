@@ -1,0 +1,42 @@
+[
+  {
+    "idOrigen": "pasos-1",
+    "slug": null,
+    "estado": "visible",
+    "orden": 0,
+    "datos": {
+      "titulo": "Conversamos",
+      "detalle": "Nos cuentas qué quieres hacer, para cuándo, dónde y con qué presupuesto."
+    }
+  },
+  {
+    "idOrigen": "pasos-2",
+    "slug": null,
+    "estado": "visible",
+    "orden": 1,
+    "datos": {
+      "titulo": "Planificamos",
+      "detalle": "Recibes la cotización y, si seguimos, un plan con proveedores, tiempos y responsables."
+    }
+  },
+  {
+    "idOrigen": "pasos-3",
+    "slug": null,
+    "estado": "visible",
+    "orden": 2,
+    "datos": {
+      "titulo": "Montamos",
+      "detalle": "Recibimos a cada proveedor, supervisamos el armado y hacemos la prueba general."
+    }
+  },
+  {
+    "idOrigen": "pasos-4",
+    "slug": null,
+    "estado": "visible",
+    "orden": 3,
+    "datos": {
+      "titulo": "Coordinamos el día",
+      "detalle": "Dirigimos el evento minuto a minuto y cerramos con el desmontaje."
+    }
+  }
+]

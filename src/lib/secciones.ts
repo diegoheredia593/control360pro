@@ -58,23 +58,23 @@ export interface Secciones {
 export const SECCIONES: Secciones = {
   nosotros: true,
   servicios: true,
-  blog: true,
-  equipo: true,
-  testimonios: true,
+  blog: false,
+  equipo: false,
+  testimonios: false,
   preguntas: true,
-  galeria: false,
+  galeria: true,
   listados: false,
   tienda: false,
   entradas: false,
   carta: false,
   agenda: 'propia',
-  formularios: { contacto: true, cotizacion: true, inscripcion: false, suscripcion: true, visita: false },
+  formularios: { contacto: true, cotizacion: true, inscripcion: false, suscripcion: false, visita: false },
 };
 
 /** Cómo se llaman en el menú las secciones que cambian de nombre según el negocio. */
 export const NOMBRES = {
   blog: 'Blog',
-  galeria: 'Galería',
+  galeria: 'Eventos',
   listados: 'Listados',
   tienda: 'Tienda',
 };
@@ -128,7 +128,6 @@ export interface EntradaMenu {
 /** El menú principal, solo con las secciones encendidas, en el orden en que se muestran. */
 export function menu(): EntradaMenu[] {
   const items: (EntradaMenu | false)[] = [
-    SECCIONES.nosotros && { href: '/nosotros', texto: 'Nosotros' },
     SECCIONES.servicios && { href: '/servicios', texto: 'Servicios' },
     SECCIONES.listados && { href: '/listados', texto: NOMBRES.listados },
     SECCIONES.tienda !== false && {
@@ -138,6 +137,7 @@ export function menu(): EntradaMenu[] {
     SECCIONES.carta && { href: '/carta', texto: 'Carta' },
     SECCIONES.entradas && { href: '/entradas', texto: 'Eventos' },
     SECCIONES.galeria && { href: '/galeria', texto: NOMBRES.galeria },
+    SECCIONES.nosotros && { href: '/nosotros', texto: 'Nosotros' },
     SECCIONES.blog && { href: '/blog', texto: NOMBRES.blog },
     SECCIONES.equipo && { href: '/equipo', texto: 'Equipo' },
     SECCIONES.agenda === 'propia' && { href: '/agendar', texto: 'Agendar' },
